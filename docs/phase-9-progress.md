@@ -6,7 +6,7 @@ Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua mi
 2. Pengingat Jadwal: selesai; 36 tes modul/deadline/notifikasi/dashboard lulus. Command kampuskit:sync-campus-reminders setiap menit, opt-in kelas, UUID per pertemuan; scheduler deadline existing tidak diubah.
 3. Magang & Beasiswa: selesai; 10 tes modul/dashboard lulus. Katalog kontribusi pengguna, detail, CRUD owner, search/type, status pribadi unik.
 4. Event & Lomba: selesai; 14 tes event/katalog/pengingat/dashboard lulus. Starts_at UTC, UI WIB, saved status dan reminder 24 jam unik.
-5. Marketplace: berikutnya.
+5. Marketplace: selesai; 11 tes marketplace/dashboard lulus. Gambar JPEG/PNG/WebP privat, controller auth/nosniff, harga integer, kontak consent ganda, CRUD owner dan status terjual.
 6. Forum: berikutnya.
 7. Hotline: berikutnya.
 8. Pengaturan: berikutnya.
@@ -18,3 +18,5 @@ Migration 2026_11_02_100002_create_campus_preferences_table.php membuat preferen
 Migration 2026_11_02_100003_create_opportunity_tables.php membuat opportunities dan opportunity_marks (unique user/opportunity), cascade FK. Semua URL eksternal http/https tanpa credential; tidak di-fetch server.
 
 Migration 2026_11_02_100004_create_campus_event_tables.php membuat campus_events dan event_marks, unique user/event dan FK cascade.
+
+Migration 2026_11_02_100005_create_market_listings_table.php membuat market_listings beserta metadata gambar privat/kontak. File bukan di database dan tidak masuk Git.
