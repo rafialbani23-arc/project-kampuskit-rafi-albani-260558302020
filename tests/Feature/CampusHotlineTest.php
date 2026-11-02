@@ -1,0 +1,22 @@
+<?php
+
+use App\Livewire\Campus\Hotline;
+use App\Models\EmergencyContact;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+
+uses(RefreshDatabase::class);
+it('protects private contacts and never supplies fabricated official numbers', function () {
+    $u = User::factory()->create();
+    $c = Livewire::actingAs($u)->test(Hotline::class)->assertSee('bukan daftar nomor resmi')->set('form.name', 'Kontak pribadi')->set('form.phone', '0800000000')->call('save')->assertHasNoErrors();
+    $r = EmergencyContact::sole();
+    expect($r->visibility)->toBe('private');
+    Livewire::actingAs(User::factory()->create())->test(Hotline::class)->set('tab', 'public')->assertDontSee('Kontak pribadi')->call('edit', $r->id)->assertStatus(404);
+});
+it('renders a safe telephone link and rejects script injection in numbers', function () {
+    $u = User::factory()->create();
+    $c = Livewire::actingAs($u)->test(Hotline::class)->set('form.name', 'Layanan contoh')->set('form.phone', 'javascript:alert(1)')->call('save')->assertHasErrors('form.phone');
+    $c->set('form.phone', '0800000000')->set('form.visibility', 'public')->call('save')->assertSee('tel:0800000000', false);
+    $this->get('/hotline')->assertOk();
+});

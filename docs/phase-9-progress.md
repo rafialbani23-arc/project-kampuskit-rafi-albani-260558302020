@@ -8,7 +8,7 @@ Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua mi
 4. Event & Lomba: selesai; 14 tes event/katalog/pengingat/dashboard lulus. Starts_at UTC, UI WIB, saved status dan reminder 24 jam unik.
 5. Marketplace: selesai; 11 tes marketplace/dashboard lulus. Gambar JPEG/PNG/WebP privat, controller auth/nosniff, harga integer, kontak consent ganda, CRUD owner dan status terjual.
 6. Forum: selesai; 10 tes forum/dashboard lulus. Topik/balasan CRUD owner, pagination terpisah, escape teks dan RateLimiter 10 kiriman/menit/akun.
-7. Hotline: berikutnya.
+7. Hotline: selesai; 10 tes hotline/dashboard lulus. Kontak private/public milik pengguna, kategori/search dan tel: tersanitasi. Tidak ada nomor resmi/seeder.
 8. Pengaturan: berikutnya.
 
 Migration 2026_11_02_100001_create_budget_tables.php membuat budget_transactions (pemilik, judul, jenis, kategori, nominal rupiah integer, tanggal) dan monthly_budgets (pemilik, bulan, nominal; unique user/month). Keduanya FK users cascade, tanpa mengubah users.
@@ -22,3 +22,5 @@ Migration 2026_11_02_100004_create_campus_event_tables.php membuat campus_events
 Migration 2026_11_02_100005_create_market_listings_table.php membuat market_listings beserta metadata gambar privat/kontak. File bukan di database dan tidak masuk Git.
 
 Migration 2026_11_02_100006_create_forum_tables.php membuat forum_topics dan forum_replies, FK cascade serta index category/date dan topic/id.
+
+Migration 2026_11_02_100007_create_emergency_contacts_table.php membuat emergency_contacts, private default, FK user cascade dan index visibility/category.

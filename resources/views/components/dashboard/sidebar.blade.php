@@ -1,5 +1,5 @@
 @php
-    $campusMenus = ['Magang & Beasiswa' => 'opportunities', 'Event & Lomba' => 'events', 'Marketplace Mahasiswa' => 'marketplace', 'Forum Diskusi' => 'forum', 'Anggaran Kos' => 'budget', 'Pengingat Jadwal' => 'reminders'];
+    $campusMenus = ['Magang & Beasiswa' => 'opportunities', 'Event & Lomba' => 'events', 'Marketplace Mahasiswa' => 'marketplace', 'Forum Diskusi' => 'forum', 'Hotline Darurat' => 'hotline', 'Anggaran Kos' => 'budget', 'Pengingat Jadwal' => 'reminders'];
     $groups = [
         'Workspace' => [
             ['Dashboard', 'grid', 'dashboard'],
