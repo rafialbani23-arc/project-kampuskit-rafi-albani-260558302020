@@ -3,7 +3,7 @@
 Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua migration diuji menggunakan RefreshDatabase SQLite :memory:. Tabel existing tidak diubah.
 
 1. Anggaran Kos: implementasi selesai; 3 tes modul lulus. Fondasi campus layout, Gate ownership dan registry route ikut checkpoint ini. Menu bergantung kesiapan tabel; route yang dibuka sebelum migration memberi 503 informatif.
-2. Pengingat Jadwal: berikutnya.
+2. Pengingat Jadwal: selesai; 36 tes modul/deadline/notifikasi/dashboard lulus. Command kampuskit:sync-campus-reminders setiap menit, opt-in kelas, UUID per pertemuan; scheduler deadline existing tidak diubah.
 3. Magang & Beasiswa: berikutnya.
 4. Event & Lomba: berikutnya.
 5. Marketplace: berikutnya.
@@ -12,3 +12,5 @@ Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua mi
 8. Pengaturan: berikutnya.
 
 Migration 2026_11_02_100001_create_budget_tables.php membuat budget_transactions (pemilik, judul, jenis, kategori, nominal rupiah integer, tanggal) dan monthly_budgets (pemilik, bulan, nominal; unique user/month). Keduanya FK users cascade, tanpa mengubah users.
+
+Migration 2026_11_02_100002_create_campus_preferences_table.php membuat preferensi per pengguna (unique user_id): tema, notifikasi kelas/event, lead time, consent kontak. Default kelas nonaktif; pengaturan lain dipakai modul berikutnya. Belum diterapkan di development.

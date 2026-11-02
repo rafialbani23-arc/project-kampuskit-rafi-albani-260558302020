@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 class Modules
 {
     public const ALL = [
+        'reminders' => ['Pengingat Jadwal', '/reminders', 'campus.reminders', 'campus.reminders', ['campus_preferences']],
         'budget' => ['Anggaran Kos', '/budget', 'campus.budget', 'campus.budget', ['budget_transactions', 'monthly_budgets']],
     ];
 

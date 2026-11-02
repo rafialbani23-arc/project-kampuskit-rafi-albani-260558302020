@@ -28,6 +28,7 @@
                     <p class="notification-item-date">Pengingat tercatat pada <time datetime="{{ $notification->created_at->toIso8601String() }}">{{ $notification->created_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d F Y, H:i') }} WIB</time></p>
                     <div class="notification-item-actions">
                         @if($task)<a href="{{ route('tasks.show', $task) }}">Lihat tugas</a>@if($task->status === 'done')<span>Tugas sudah selesai</span>@endif
+                        @elseif(($notification->data['campus_kind'] ?? '') === 'schedule')<a href="{{ route('schedules.index') }}">Buka jadwal kuliah</a>
                         @else<span>Tugas sudah tidak tersedia.</span>@endif
                         @if($notification->unread())
                             <form wire:submit="markRead('{{ $notification->id }}')" wire:loading.attr="inert" method="POST" action="{{ route('notifications.read', $notification->id) }}">@csrf @method('PATCH')<button type="submit">Tandai dibaca</button></form>

@@ -1,5 +1,5 @@
 @php
-    $campusMenus = ['Anggaran Kos' => 'budget'];
+    $campusMenus = ['Anggaran Kos' => 'budget', 'Pengingat Jadwal' => 'reminders'];
     $groups = [
         'Workspace' => [
             ['Dashboard', 'grid', 'dashboard'],

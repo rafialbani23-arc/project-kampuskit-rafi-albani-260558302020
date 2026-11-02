@@ -12,3 +12,5 @@ Schedule::command('kampuskit:sync-deadlines')
     ->dailyAt('06:00')
     ->timezone('Asia/Jakarta')
     ->withoutOverlapping();
+
+Schedule::command('kampuskit:sync-campus-reminders')->everyMinute()->timezone('Asia/Jakarta')->withoutOverlapping();
