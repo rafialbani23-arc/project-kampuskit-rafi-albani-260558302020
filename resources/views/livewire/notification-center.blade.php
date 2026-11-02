@@ -29,7 +29,7 @@
                     <div class="notification-item-actions">
                         @if($task)<a href="{{ route('tasks.show', $task) }}">Lihat tugas</a>@if($task->status === 'done')<span>Tugas sudah selesai</span>@endif
                         @elseif(($notification->data['campus_kind'] ?? '') === 'schedule')<a href="{{ route('schedules.index') }}">Buka jadwal kuliah</a>
-                        @else<span>Tugas sudah tidak tersedia.</span>@endif
+                        @elseif(($notification->data['campus_kind'] ?? '') === 'event')<a href="{{ route('campus.events') }}">Buka event</a>@else<span>Tugas sudah tidak tersedia.</span>@endif
                         @if($notification->unread())
                             <form wire:submit="markRead('{{ $notification->id }}')" wire:loading.attr="inert" method="POST" action="{{ route('notifications.read', $notification->id) }}">@csrf @method('PATCH')<button type="submit">Tandai dibaca</button></form>
                         @endif

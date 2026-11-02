@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Models\CampusPreference;
+use App\Models\EventMark;
 use App\Models\User;
 use App\Notifications\CampusReminder;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\Schema;
 
 class SyncCampusReminders
 {
@@ -27,6 +29,17 @@ class SyncCampusReminders
             });
         }
 
+        if (($pref->event_notifications ?? true) && Schema::hasTable('event_marks')) {
+            EventMark::where('user_id', $user->id)->whereIn('status', ['interested', 'going'])
+                ->whereHas('event', fn ($q) => $q->where('starts_at', '>', $now->utc()->format('Y-m-d H:i:s'))->where('starts_at', '<=', $now->addDay()->utc()->format('Y-m-d H:i:s')))
+                ->with('event')->chunkById(100, function ($marks) use ($user, &$created) {
+                    foreach ($marks as $mark) {
+                        $event = $mark->event;
+                        $created += $this->send($user, new CampusReminder(['title' => 'Event segera dimulai', 'message' => 'Event “'.$event->title.'” dimulai '.$event->starts_at->copy()->timezone('Asia/Jakarta')->format('d/m H:i').' WIB.', 'campus_kind' => 'event', 'record_id' => $event->id], $user->id.':event:'.$event->id.':'.$event->starts_at->toIso8601String()));
+                    }
+                });
+        }
+
         return $created;
     }
 
@@ -44,7 +57,7 @@ class SyncCampusReminders
                 throw $e;
             }
 
-return 0;
+            return 0;
         }
     }
 }

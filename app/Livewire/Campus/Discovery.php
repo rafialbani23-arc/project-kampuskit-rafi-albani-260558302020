@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Campus;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\WithPagination;
@@ -99,7 +100,7 @@ abstract class Discovery extends CampusComponent
         $this->editing = $id;
         foreach ($this->defaults() as $k => $v) {
             $value = $r->getAttribute($k);
-            $this->form[$k] = $value instanceof \DateTimeInterface ? $value->format($k === 'starts_at' ? 'Y-m-d\TH:i' : 'Y-m-d') : ($value ?? '');
+            $this->form[$k] = $value instanceof \DateTimeInterface ? CarbonImmutable::instance($value)->setTimezone('Asia/Jakarta')->format($k === 'starts_at' ? 'Y-m-d\TH:i' : 'Y-m-d') : ($value ?? '');
         }
     }
 

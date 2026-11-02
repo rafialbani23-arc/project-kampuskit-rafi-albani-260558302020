@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 class Modules
 {
     public const ALL = [
+        'events' => ['Event & Lomba', '/events', 'campus.events', 'campus.events', ['campus_events', 'event_marks', 'campus_preferences']],
         'opportunities' => ['Magang & Beasiswa', '/opportunities', 'campus.opportunities', 'campus.opportunities', ['opportunities', 'opportunity_marks']],
         'reminders' => ['Pengingat Jadwal', '/reminders', 'campus.reminders', 'campus.reminders', ['campus_preferences']],
         'budget' => ['Anggaran Kos', '/budget', 'campus.budget', 'campus.budget', ['budget_transactions', 'monthly_budgets']],
