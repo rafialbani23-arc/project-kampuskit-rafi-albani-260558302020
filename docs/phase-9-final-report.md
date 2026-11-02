@@ -2,9 +2,11 @@
 
 Tanggal: 2 November 2026, Asia/Jakarta. Baseline: e19f174 (675 Laravel / 104 JavaScript). Repository lokal saja; tidak ada remote/push.
 
+> Update penerapan: tujuh migration Phase 9 telah disetujui dan diterapkan pada SQLite development, seluruhnya Ran batch 8. Delapan menu aktif. Lihat [laporan migration](phase-9-migration-report.md) untuk backup dan bukti data existing.
+
 ## Status implementasi
 
-Delapan modul memiliki implementasi fungsional dan tes SQLite :memory:. **Migration development belum dijalankan.** Sidebar mengaktifkan menu hanya jika seluruh tabel modul tersedia; sebelum itu tertulis “Menunggu migration”. GET langsung menampilkan respons 503 informatif. Ini gating schema, bukan halaman pengganti implementasi modul.
+Delapan modul memiliki implementasi fungsional dan tes SQLite :memory:. **Migration development sudah diterapkan setelah persetujuan pengguna (batch 8).** Sidebar mengaktifkan menu hanya jika seluruh tabel modul tersedia; sebelum itu tertulis “Menunggu migration”. GET langsung menampilkan respons 503 informatif. Ini gating schema, bukan halaman pengganti implementasi modul.
 
 | Modul | Hasil |
 |---|---|
@@ -39,9 +41,9 @@ CRUD baru memakai action Livewire dengan CSRF/web middleware, validation server 
 
 Service SyncCampusReminders dan notification CampusReminder memakai database notifications existing. UUID v5 berdasarkan pengguna + record + occurrence, primary key database melindungi race; sinkronisasi ulang tidak menghasilkan duplikasi. Kelas yang telah mulai tidak diberi pengingat baru; event lewat/cancelled juga dikecualikan. Tugas tidak dimutasi.
 
-## Migration baru — seluruhnya Pending di development
+## Migration baru — seluruhnya Ran pada development (batch 8)
 
-Hasil `php artisan migrate:status` read-only: sepuluh migration existing tetap Ran; **tujuh migration berikut Pending**.
+Hasil status awal: sepuluh migration existing Ran dan tujuh Phase 9 Pending. Setelah persetujuan dan penerapan, seluruh tujuh Phase 9 **Ran batch 8**, tanpa pending lain.
 
 | File (database/migrations/) | Tabel / struktur utama |
 |---|---|
@@ -55,7 +57,7 @@ Hasil `php artisan migrate:status` read-only: sepuluh migration existing tetap R
 
 Total sebelas tabel baru. Semua FK ke users/record induk memakai cascade delete; unique membership dan budget diuji pada database testing. Tidak ada ALTER/DROP tabel existing. Method down hanya menyebut tabel baru, tidak dijalankan pada development. Pengaturan menggunakan tabel preferences bersama sehingga tidak memerlukan migration kedelapan.
 
-Tidak menjalankan seeder, migrate, migrate:fresh, refresh atau wipe pada database development/production. RefreshDatabase pada test suite berjalan dengan konfigurasi testing SQLite :memory:.
+Setelah persetujuan, menjalankan `php artisan migrate --force` pada development. Tidak menjalankan seeder, fresh, refresh, reset atau wipe; production tidak disentuh. RefreshDatabase pada test suite berjalan dengan konfigurasi testing SQLite :memory:.
 
 ## Pengujian dan QA
 
@@ -117,9 +119,9 @@ Jangan memakai record pengguna existing untuk pengujian hapus. Gunakan akun/fixt
 - Jadwal kelas berulang mingguan tanpa kalender libur/pengecualian tanggal; event reminder menggunakan window 24 jam, tanpa pengulangan custom. Scheduler harus berjalan; downtime yang melewati window tidak mengirim pengingat terlambat.
 - SQLite LIKE tidak menjamin case-fold semua Unicode. Kategori fixed allowlist, bukan taxonomy CRUD terpisah.
 
-## Penerapan development — MENUNGGU PERSETUJUAN
+## Prosedur penerapan development — arsip (sudah disetujui dan selesai)
 
-Jangan menjalankan bagian ini sebelum persetujuan pengguna.
+Prosedur di bawah telah dilakukan setelah persetujuan pengguna. Detail aktual dan backup ada pada phase-9-migration-report.md.
 
 1. Pastikan environment development dan koneksi SQLite yang benar; buat backup SQLite konsisten yang tidak masuk Git.
 2. Catat jumlah serta digest record existing; `php artisan migrate:status`. Jika terdapat pending selain tujuh migration Phase 9 yang ditinjau, hentikan dan laporkan.
@@ -128,7 +130,7 @@ Jangan menjalankan bagian ini sebelum persetujuan pengguna.
 5. Jalankan suite testing terisolasi dan checklist browser dengan fixture manual tersendiri. Menu akan aktif ketika tabel tersedia.
 6. Untuk scheduler lokal, jalankan `php artisan schedule:work` di terminal yang tetap terbuka; tidak ada LaunchAgent/cron/background service permanen dibuat oleh pengerjaan ini. Command pemeriksaan manual: `php artisan kampuskit:sync-campus-reminders` setelah schema tersedia.
 
-**Persetujuan yang diperlukan berikutnya: menerapkan tujuh migration Phase 9 pada SQLite development. Belum dilakukan.**
+**Penerapan selesai: tujuh migration Ran batch 8; backup terverifikasi, sebelas tabel tersedia dan delapan menu aktif.**
 
 ## Manifest file Phase 9
 
