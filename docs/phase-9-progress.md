@@ -7,7 +7,7 @@ Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua mi
 3. Magang & Beasiswa: selesai; 10 tes modul/dashboard lulus. Katalog kontribusi pengguna, detail, CRUD owner, search/type, status pribadi unik.
 4. Event & Lomba: selesai; 14 tes event/katalog/pengingat/dashboard lulus. Starts_at UTC, UI WIB, saved status dan reminder 24 jam unik.
 5. Marketplace: selesai; 11 tes marketplace/dashboard lulus. Gambar JPEG/PNG/WebP privat, controller auth/nosniff, harga integer, kontak consent ganda, CRUD owner dan status terjual.
-6. Forum: berikutnya.
+6. Forum: selesai; 10 tes forum/dashboard lulus. Topik/balasan CRUD owner, pagination terpisah, escape teks dan RateLimiter 10 kiriman/menit/akun.
 7. Hotline: berikutnya.
 8. Pengaturan: berikutnya.
 
@@ -20,3 +20,5 @@ Migration 2026_11_02_100003_create_opportunity_tables.php membuat opportunities 
 Migration 2026_11_02_100004_create_campus_event_tables.php membuat campus_events dan event_marks, unique user/event dan FK cascade.
 
 Migration 2026_11_02_100005_create_market_listings_table.php membuat market_listings beserta metadata gambar privat/kontak. File bukan di database dan tidak masuk Git.
+
+Migration 2026_11_02_100006_create_forum_tables.php membuat forum_topics dan forum_replies, FK cascade serta index category/date dan topic/id.
