@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync(new URL('../../resources/css/app.css', import.meta.url), 'utf8');
+const tokens = (selector) => Object.fromEntries([...css.match(new RegExp(`${selector} \\{([\\s\\S]*?)\\}`))[1].matchAll(/(--ws-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]));
+const light = tokens(':root');
+const dark = { ...light, ...tokens('\\.dark') };
+function color(theme, name) {
+    const value = theme[name];
+    return value.startsWith('var(') ? color(theme, value.slice(4, -1)) : value;
+}
+function rgb(hex) { return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); }
+function luminance(values) {
+    return values.reduce((sum, v, i) => sum + (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][i], 0);
+}
+function contrast(fg, bg) {
+    const [a, b] = [luminance(fg), luminance(bg)].sort((x, y) => x - y);
+    return (b + .05) / (a + .05);
+}
+for (const [name, theme] of [['light', light], ['dark', dark]]) {
+    test(`${name} editorial text tokens meet WCAG AA against their surfaces`, () => {
+        const pairs = [
+            ['--ws-text', '--ws-bg'], ['--ws-text', '--ws-surface'],
+            ...['--ws-bg', '--ws-surface', '--ws-sidebar', '--ws-forest-surface', '--ws-gold-surface'].map((surface) => ['--ws-readable', surface]),
+            ['--ws-accent-ink', '--ws-soft'], ['--ws-accent-ink', '--ws-bg'], ['--ws-accent-ink', '--ws-nav-hover'],
+            ['--ws-burgundy', '--ws-bg'], ['--ws-on-burgundy', '--ws-burgundy-surface'],
+            ['--ws-muted-burgundy', '--ws-burgundy-surface'],
+            ['--ws-progress-text', '--ws-progress-bg'], ['--ws-progress-muted', '--ws-progress-bg'],
+            ['--ws-gold', '--ws-progress-bg'],
+            ['--ws-forest', '--ws-surface'], ['--ws-forest', '--ws-forest-surface'],
+            ['--ws-accent-ink', '--ws-gold-surface'], ['--ws-accent-ink', '--ws-surface'],
+            ['--ws-accent-hover', '--ws-surface'],
+        ];
+        for (const [fg, bg] of pairs) {
+            const ratio = contrast(rgb(color(theme, fg)), rgb(color(theme, bg)));
+            assert.ok(ratio >= 4.5, `${fg} on ${bg}: ${ratio.toFixed(2)}:1`);
+        }
+
+    });
+}
