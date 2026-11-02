@@ -1,0 +1,14 @@
+# Phase 9 — checkpoint pengembangan
+
+Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua migration diuji menggunakan RefreshDatabase SQLite :memory:. Tabel existing tidak diubah.
+
+1. Anggaran Kos: implementasi selesai; 3 tes modul lulus. Fondasi campus layout, Gate ownership dan registry route ikut checkpoint ini. Menu bergantung kesiapan tabel; route yang dibuka sebelum migration memberi 503 informatif.
+2. Pengingat Jadwal: berikutnya.
+3. Magang & Beasiswa: berikutnya.
+4. Event & Lomba: berikutnya.
+5. Marketplace: berikutnya.
+6. Forum: berikutnya.
+7. Hotline: berikutnya.
+8. Pengaturan: berikutnya.
+
+Migration 2026_11_02_100001_create_budget_tables.php membuat budget_transactions (pemilik, judul, jenis, kategori, nominal rupiah integer, tanggal) dan monthly_budgets (pemilik, bulan, nominal; unique user/month). Keduanya FK users cascade, tanpa mengubah users.

@@ -1,4 +1,5 @@
 @php
+    $campusMenus = ['Anggaran Kos' => 'budget'];
     $groups = [
         'Workspace' => [
             ['Dashboard', 'grid', 'dashboard'],
@@ -39,9 +40,11 @@
                 <p class="sidebar-section-label sidebar-label">{{ $group }}</p>
                 <div class="sidebar-links">
                     @foreach($items as [$label, $icon, $destination])
+                        @php($campusKey = $campusMenus[$label] ?? null)
+                        @php($destination = $campusKey && \App\Support\Campus\Modules::ready($campusKey) ? \App\Support\Campus\Modules::ALL[$campusKey][2] : $destination)
                         <div x-show="matches(@js($label))" class="sidebar-item">
                             @if($destination)
-                                @php($active = request()->routeIs($destination === 'dashboard' ? 'dashboard' : explode('.', $destination)[0].'.*'))
+                                @php($active = request()->routeIs($destination === 'dashboard' ? 'dashboard' : ($campusKey ? $destination : explode('.', $destination)[0].'.*')))
                                 <a href="{{ route($destination) }}" @if($active) aria-current="page" @endif @class(['sidebar-link', 'is-active' => $active]) title="{{ $label }}">
                                     <x-icon :name="$icon" size="18" />
                                     <span class="sidebar-label">{{ $label }}</span>

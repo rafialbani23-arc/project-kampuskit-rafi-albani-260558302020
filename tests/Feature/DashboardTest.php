@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Support\Campus\Modules;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 
@@ -18,11 +19,11 @@ it('renders dashboard widgets and honest unavailable states without feature link
     $xpath = new DOMXPath($dom);
     $navigation = $xpath->query('//nav[@aria-label="Menu KampusKit"]')->item(0);
     $links = $xpath->query('.//a', $navigation);
-    expect($links->length)->toBe(5);
+    expect($links->length)->toBe(5 + count(Modules::ALL));
     expect($links->item(0)->getAttribute('href'))->toBe(route('dashboard'));
 
     $buttons = $xpath->query('.//button', $navigation);
-    expect($buttons->length)->toBe(8);
+    expect($buttons->length)->toBe(8 - count(Modules::ALL));
     foreach ($buttons as $button) {
         expect($button->hasAttribute('disabled'))->toBeTrue();
         expect($button->textContent)->toContain('Segera Hadir');
@@ -74,7 +75,7 @@ it('only renders working navigation destinations and a protected post logout for
     $xpath = new DOMXPath($dom);
 
     foreach ($xpath->query('//a[@href]') as $link) {
-        expect($link->getAttribute('href'))->toBeIn([route('dashboard'), route('tasks.index'), route('tasks.create'), route('schedules.index'), route('notifications.index'), route('notes.index'), route('academic.semesters.index'), '#main-content']);
+        expect($link->getAttribute('href'))->toBeIn([route('dashboard'), route('tasks.index'), route('tasks.create'), route('schedules.index'), route('notifications.index'), route('notes.index'), route('academic.semesters.index'), '#main-content', ...array_map(fn ($module) => route($module[2]), array_values(Modules::ALL))]);
     }
     $forms = $xpath->query('//form[@action]');
     expect($forms->length)->toBe(1);

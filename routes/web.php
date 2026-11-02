@@ -52,3 +52,5 @@ Route::middleware('auth')->prefix('academic')->name('academic.')->scopeBindings(
 if (app()->environment('local')) {
     require __DIR__.'/local.php';
 }
+
+require __DIR__.'/campus.php';
