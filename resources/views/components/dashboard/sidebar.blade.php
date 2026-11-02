@@ -41,6 +41,7 @@
                 <div class="sidebar-links">
                     @foreach($items as [$label, $icon, $destination])
                         @php($campusKey = $campusMenus[$label] ?? null)
+                        @php($availabilityLabel = $campusKey ? 'Menunggu migration' : 'Segera Hadir')
                         @php($destination = $campusKey && \App\Support\Campus\Modules::ready($campusKey) ? \App\Support\Campus\Modules::ALL[$campusKey][2] : $destination)
                         <div x-show="matches(@js($label))" class="sidebar-item">
                             @if($destination)
@@ -52,11 +53,11 @@
                                 </a>
                             @else
                                 <button type="button" disabled class="sidebar-link is-unavailable"
-                                    aria-label="{{ $label }} — Segera Hadir" title="{{ $label }} — Segera Hadir">
+                                    aria-label="{{ $label }} — {{ $availabilityLabel }}" title="{{ $label }} — {{ $availabilityLabel }}">
                                     <x-icon :name="$icon" size="18" />
                                     <span class="sidebar-label sidebar-item-copy">
                                         <span>{{ $label }}</span>
-                                        <span class="sidebar-coming-soon">Segera Hadir</span>
+                                        <span class="sidebar-coming-soon">{{ $availabilityLabel }}</span>
                                     </span>
                                 </button>
                             @endif

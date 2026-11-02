@@ -13,7 +13,7 @@ it('saves only the current profile and requires password for an email change', f
     $other = User::factory()->create();
     $c = Livewire::actingAs($u)->test(Settings::class)->set('profile.name', 'Nama baru')->call('saveProfile')->assertHasNoErrors();
     expect($u->fresh()->name)->toBe('Nama baru');
-    $c->set('profile.email', 'new@example.test')->call('saveProfile')->assertHasErrors('currentPassword')->set('currentPassword', 'OldPassword123')->call('saveProfile')->assertHasNoErrors();
+    $c->set('profile.email', ' NEW@EXAMPLE.TEST ')->call('saveProfile')->assertHasErrors('currentPassword')->set('currentPassword', 'OldPassword123')->call('saveProfile')->assertHasNoErrors();
     expect($u->fresh()->email)->toBe('new@example.test');
     expect($other->fresh()->email)->not->toBe('new@example.test');
 });
@@ -27,5 +27,5 @@ it('persists private preferences and emits one theme confirmation', function () 
     $u = User::factory()->create();
     Livewire::actingAs($u)->test(Settings::class)->assertSet('form.share_contact', false)->set('form.theme', 'dark')->call('save')->assertDispatched('campus-theme-saved', theme: 'dark');
     expect(CampusPreference::sole()->user_id)->toBe($u->id);
-    $this->get('/settings')->assertOk()->assertSee('data-preferred-theme="dark"',false);
+    $this->get('/settings')->assertOk()->assertSee('data-preferred-theme="dark"', false);
 });

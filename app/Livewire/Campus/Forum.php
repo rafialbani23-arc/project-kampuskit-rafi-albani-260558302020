@@ -151,6 +151,6 @@ class Forum extends CampusComponent
         }
         $topic = $this->topicId ? ForumTopic::find($this->topicId) : null;
 
-        return view('campus.forum', ['rows' => $q->latest('id')->paginate(12), 'topic' => $topic, 'replies' => $topic ? $topic->replies()->orderBy('id')->paginate(15,['*'],'repliesPage') : null]);
+        return view('campus.forum', ['rows' => $q->latest('id')->paginate(12), 'topic' => $topic, 'replies' => $topic ? $topic->replies()->orderBy('id')->paginate(15, ['*'], 'repliesPage') : null]);
     }
 }

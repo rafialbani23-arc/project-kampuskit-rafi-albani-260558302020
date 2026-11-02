@@ -47,7 +47,10 @@ class Hotline extends CampusComponent
 
     public function save(): void
     {
-        $data = $this->formData(['name' => 'required|string|max:255', 'category' => ['required', Rule::in(array_keys(EmergencyContact::CATEGORIES))], 'phone' => 'required|string|regex:/^\+?[0-9][0-9 -]{4,24}$/', 'visibility' => 'required|in:private,public', 'notes' => 'nullable|string|max:5000', 'source_url' => ['nullable', 'string', 'max:2000', new SafeWebUrl]]);
+        if (is_string($this->form['phone'] ?? null)) {
+            $this->form['phone'] = preg_replace('/[ -]/', '', $this->form['phone']);
+        }
+        $data = $this->formData(['name' => 'required|string|max:255', 'category' => ['required', Rule::in(array_keys(EmergencyContact::CATEGORIES))], 'phone' => 'required|string|regex:/^\+?[0-9]{3,20}$/', 'visibility' => 'required|in:private,public', 'notes' => 'nullable|string|max:5000', 'source_url' => ['nullable', 'string', 'max:2000', new SafeWebUrl]]);
         if ($this->editing) {
             $this->owned(EmergencyContact::class, $this->editing)->update($data);
         } else {

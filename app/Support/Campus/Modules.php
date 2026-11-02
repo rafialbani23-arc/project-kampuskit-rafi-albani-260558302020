@@ -19,8 +19,13 @@ class Modules
 
     public static function ready(string $key): bool
     {
+        $tables = request()->attributes->get('campus.schema.tables');
+        if ($tables === null) {
+            $tables = Schema::getTableListing(schemaQualified: false);
+            request()->attributes->set('campus.schema.tables', $tables);
+        }
         foreach (self::ALL[$key][4] as $table) {
-            if (! Schema::hasTable($table)) {
+            if (! in_array($table, $tables, true)) {
                 return false;
             }
         }

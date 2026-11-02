@@ -3,6 +3,7 @@
 namespace App\Livewire\Campus;
 
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 abstract class CampusComponent extends Component
@@ -34,6 +35,11 @@ abstract class CampusComponent extends Component
     protected function formData(array $rules): array
     {
         $this->message = '';
+        foreach ($this->form as $key => $value) {
+            if (is_string($value)) {
+                $this->form[$key] = Str::trim($value);
+            }
+        }
         $prefixed = [];
         foreach ($rules as $name => $rule) {
             $prefixed['form.'.$name] = $rule;

@@ -19,4 +19,6 @@ it('renders a safe telephone link and rejects script injection in numbers', func
     $c = Livewire::actingAs($u)->test(Hotline::class)->set('form.name', 'Layanan contoh')->set('form.phone', 'javascript:alert(1)')->call('save')->assertHasErrors('form.phone');
     $c->set('form.phone', '0800000000')->set('form.visibility', 'public')->call('save')->assertSee('tel:0800000000', false);
     $this->get('/hotline')->assertOk();
+    $c->set('form.name', 'Kontak internal contoh')->set('form.phone', '12 3')->call('save')->assertHasNoErrors()->assertSee('tel:123', false);
+    $c->set('form.name', 'Tidak valid')->set('form.phone', '0----')->call('save')->assertHasErrors('form.phone');
 });

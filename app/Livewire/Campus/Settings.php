@@ -42,6 +42,12 @@ class Settings extends CampusComponent
     public function saveProfile(): void
     {
         $this->message = '';
+        if (is_string($this->profile['email'] ?? null)) {
+            $this->profile['email'] = mb_strtolower(trim($this->profile['email']));
+        }
+        if (is_string($this->profile['name'] ?? null)) {
+            $this->profile['name'] = trim($this->profile['name']);
+        }
         $data = $this->validate(['profile.name' => 'required|string|max:255', 'profile.email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore(auth()->id())]])['profile'];
         $u = auth()->user();
         if ($u->email !== $data['email']) {

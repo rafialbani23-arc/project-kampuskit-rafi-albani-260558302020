@@ -65,3 +65,13 @@ test('weekly workspace synchronizes URL hydration and resets without a second fi
     assert.equal(board.search, '');
     assert.equal(board.day, '');
 });
+
+test('new campus workspaces receive component scoped transport failures and clear them on retry', () => {
+    for (const module of ['budget','reminders','opportunities','events','marketplace','forum','hotline','settings']) {
+        const { events, hooks } = harness(`campus.${module}`);
+        hooks.failure(); hooks.send();
+        assert.match(events[0].error, /belum dapat dikonfirmasi/);
+        assert.equal(events[0].id, 'owned-component');
+        assert.equal(events[1].error, '');
+    }
+});
