@@ -1,6 +1,6 @@
 @props(['title' => 'KampusKit', 'dashboard' => false, 'editorial' => false, 'livewire' => false])
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-preferred-theme="{{ \App\Support\Campus\ThemePreference::current() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
         <script>
             // Apply the saved theme before styles load to prevent a theme flash.
             (() => {
-                let theme = 'light';
-                try { theme = localStorage.getItem('kampuskit-theme') === 'dark' ? 'dark' : 'light'; } catch {}
+                const preferred = document.documentElement.dataset?.preferredTheme === 'dark' ? 'dark' : 'light';
+                let theme = preferred;
+                try { const saved = localStorage.getItem('kampuskit-theme'); theme = saved === 'dark' ? 'dark' : saved === 'light' ? 'light' : preferred; } catch {}
                 document.documentElement.classList.toggle('dark', theme === 'dark');
                 document.documentElement.style.colorScheme = theme;
                 try { document.documentElement.classList.toggle('sidebar-collapsed', localStorage.getItem('kampuskit-sidebar') === 'collapsed'); } catch {}

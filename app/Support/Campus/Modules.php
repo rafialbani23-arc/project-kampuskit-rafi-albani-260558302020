@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 class Modules
 {
     public const ALL = [
+        'settings' => ['Pengaturan', '/settings', 'campus.settings', 'campus.settings', ['campus_preferences']],
         'hotline' => ['Hotline Darurat', '/hotline', 'campus.hotline', 'campus.hotline', ['emergency_contacts']],
         'forum' => ['Forum Diskusi', '/forum', 'campus.forum', 'campus.forum', ['forum_topics', 'forum_replies']],
         'marketplace' => ['Marketplace Mahasiswa', '/marketplace', 'campus.marketplace', 'campus.marketplace', ['market_listings', 'campus_preferences']],

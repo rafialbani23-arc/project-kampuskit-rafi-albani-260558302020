@@ -142,3 +142,26 @@ test('drawer keeps keyboard focus inside and restores focus to its trigger', () 
     assert.deepEqual(focused, ['last', 'first', 'trigger']);
     assert.equal(prevented, 2);
 });
+
+test('settings theme confirmation updates the shared shell and removes its listener on destroy', () => {
+    const { state, classes, values, listeners } = environment();
+    state.init();
+    listeners.get('campus-theme-saved')({ detail: { theme: 'dark' } });
+    assert.equal(state.dark, true);
+    assert.equal(classes.has('dark'), true);
+    assert.equal(values.get('kampuskit-theme'), 'dark');
+    listeners.get('campus-theme-saved')({ detail: { theme: 'invalid' } });
+    assert.equal(state.dark, true);
+    state.destroy();
+    assert.equal(listeners.size, 0);
+});
+
+test('server theme preference is used before paint when no valid local preference exists', () => {
+    const { document, classes, values, boot } = environment();
+    document.documentElement.dataset = { preferredTheme: 'dark' };
+    boot();
+    assert.equal(classes.has('dark'), true);
+    values.set('kampuskit-theme', 'light');
+    boot();
+    assert.equal(classes.has('dark'), false);
+});

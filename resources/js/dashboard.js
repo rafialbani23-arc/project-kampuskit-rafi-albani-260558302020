@@ -11,6 +11,7 @@ export function dashboard() {
         media: null,
         mediaListener: null,
         storageListener: null,
+        themeListener: null,
         init() {
             this.media = window.matchMedia('(min-width: 1024px)');
             this.mediaListener = (event) => {
@@ -26,10 +27,19 @@ export function dashboard() {
                 }
             };
             window.addEventListener('storage', this.storageListener);
+            this.themeListener = event => {
+                if (!['light', 'dark'].includes(event.detail?.theme)) return;
+                this.dark = event.detail.theme === 'dark';
+                document.documentElement.classList.toggle('dark', this.dark);
+                document.documentElement.style.colorScheme = event.detail.theme;
+                try { window.localStorage.setItem('kampuskit-theme', event.detail.theme); } catch {}
+            };
+            window.addEventListener('campus-theme-saved', this.themeListener);
         },
         destroy() {
             this.media?.removeEventListener('change', this.mediaListener);
             window.removeEventListener('storage', this.storageListener);
+            window.removeEventListener('campus-theme-saved', this.themeListener);
             document.body.style.overflow = '';
         },
         toggleTheme() {

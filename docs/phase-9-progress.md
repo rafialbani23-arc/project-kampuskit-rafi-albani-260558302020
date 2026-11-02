@@ -9,7 +9,7 @@ Baseline lokal e19f174. Tidak menjalankan migration/seeder development. Semua mi
 5. Marketplace: selesai; 11 tes marketplace/dashboard lulus. Gambar JPEG/PNG/WebP privat, controller auth/nosniff, harga integer, kontak consent ganda, CRUD owner dan status terjual.
 6. Forum: selesai; 10 tes forum/dashboard lulus. Topik/balasan CRUD owner, pagination terpisah, escape teks dan RateLimiter 10 kiriman/menit/akun.
 7. Hotline: selesai; 10 tes hotline/dashboard lulus. Kontak private/public milik pengguna, kategori/search dan tel: tersanitasi. Tidak ada nomor resmi/seeder.
-8. Pengaturan: berikutnya.
+8. Pengaturan: selesai; 34 tes modul/auth/dashboard lulus. Profil sendiri, current_password untuk ganti email/password, password hashed dan token remember diputar; preferensi tema/notifikasi/privacy memakai campus_preferences.
 
 Migration 2026_11_02_100001_create_budget_tables.php membuat budget_transactions (pemilik, judul, jenis, kategori, nominal rupiah integer, tanggal) dan monthly_budgets (pemilik, bulan, nominal; unique user/month). Keduanya FK users cascade, tanpa mengubah users.
 
@@ -24,3 +24,5 @@ Migration 2026_11_02_100005_create_market_listings_table.php membuat market_list
 Migration 2026_11_02_100006_create_forum_tables.php membuat forum_topics dan forum_replies, FK cascade serta index category/date dan topic/id.
 
 Migration 2026_11_02_100007_create_emergency_contacts_table.php membuat emergency_contacts, private default, FK user cascade dan index visibility/category.
+
+Pengaturan tidak memerlukan migration kedelapan: memakai tabel campus_preferences dari 100002 dan kolom users existing. Tidak ada ALTER TABLE users. Tema bootstrap server dengan prioritas localStorage existing.
