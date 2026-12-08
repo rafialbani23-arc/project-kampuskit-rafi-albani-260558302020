@@ -16,6 +16,7 @@ class TaskResource extends JsonResource
             'deadline' => $this->deadline?->toDateString(),
             'priority' => $this->priority,
             'status' => $this->status,
+            'is_official' => (bool) $this->is_official,
             'show_url' => route('tasks.show', $this->resource),
             'edit_url' => route('tasks.edit', $this->resource),
             'destroy_url' => route('tasks.destroy', $this->resource),

@@ -31,7 +31,7 @@ function workspaceScheduleData(): array
 
 it('creates and updates schedules through the existing requests and controllers', function () {
     $user = User::factory()->create();
-    $form = Livewire::actingAs($user)->test(ResourceForm::class, ['resource' => 'schedules'])->set('data', workspaceScheduleData())->call('save')->assertHasNoErrors();
+    $form = Livewire::actingAs(catalogAdministrator($user))->test(ResourceForm::class, ['resource' => 'schedules'])->set('data', workspaceScheduleData())->call('save')->assertHasNoErrors();
     $schedule = $user->schedules()->sole();
     $form->assertRedirect(route('schedules.show', $schedule));
     expect($schedule->start_time)->toBe('09:00:00');
@@ -41,14 +41,14 @@ it('creates and updates schedules through the existing requests and controllers'
 it('preserves overlap validation adjacency and update self exclusion', function () {
     $user = User::factory()->create();
     $schedule = $user->schedules()->create(workspaceScheduleData());
-    Livewire::actingAs($user)->test(ResourceForm::class, ['resource' => 'schedules'])->set('data', workspaceScheduleData())->call('save')->assertHasErrors('start_time');
+    Livewire::actingAs(catalogAdministrator($user))->test(ResourceForm::class, ['resource' => 'schedules'])->set('data', workspaceScheduleData())->call('save')->assertHasErrors('start_time');
     Livewire::test(ResourceForm::class, ['resource' => 'schedules'])->set('data', [...workspaceScheduleData(), 'start_time' => '10:00', 'end_time' => '11:00'])->call('save')->assertHasNoErrors();
     Livewire::test(ResourceForm::class, ['resource' => 'schedules', 'recordId' => $schedule->id])->call('save')->assertHasNoErrors();
     expect($user->schedules()->count())->toBe(2);
 });
 it('rejects invalid time and spoofed ownership without mutation', function () {
     $user = User::factory()->create();
-    Livewire::actingAs($user)->test(ResourceForm::class, ['resource' => 'schedules'])->set('data', [...workspaceScheduleData(), 'end_time' => '09:00', 'user_id' => 999])->call('save')->assertHasErrors('end_time');
+    Livewire::actingAs(catalogAdministrator($user))->test(ResourceForm::class, ['resource' => 'schedules'])->set('data', [...workspaceScheduleData(), 'end_time' => '09:00', 'user_id' => 999])->call('save')->assertHasErrors('end_time');
     expect(Schedule::count())->toBe(0);
 });
 it('creates private notes and edits through shared validation while escaping content', function () {
@@ -74,7 +74,7 @@ it('keeps notes filtering sorting and pagination private by construction', funct
 });
 it('uses the original academic grade and year rules for livewire forms', function () {
     $user = User::factory()->create();
-    $form = Livewire::actingAs($user)->test(ResourceForm::class, ['resource' => 'semesters'])->set('data', ['name' => 'Semester 1', 'academic_year' => '2026/2028', 'semester_number' => 1])->call('save')->assertHasErrors('academic_year');
+    $form = Livewire::actingAs(academicStaff($user))->test(ResourceForm::class, ['resource' => 'semesters'])->set('data', ['name' => 'Semester 1', 'academic_year' => '2026/2028', 'semester_number' => 1])->call('save')->assertHasErrors('academic_year');
     $form->set('data.academic_year', '2026/2027')->call('save')->assertHasNoErrors();
     $semester = $user->academicSemesters()->sole();
     Livewire::test(ResourceForm::class, ['resource' => 'courses', 'parentId' => $semester->id])->set('data', ['course_name' => 'Statistika', 'course_code' => '', 'credits' => 3, 'grade' => 'A'])->call('save')->assertHasNoErrors();
@@ -88,7 +88,7 @@ it('recomputes semester summaries after inline course deletion without touching 
     $foreign = workspaceSemester($other);
     $course = $semester->courses()->create(['course_name' => 'MILIKKU', 'credits' => 3, 'grade' => 'A']);
     $foreignCourse = $foreign->courses()->create(['course_name' => 'RAHASIA', 'credits' => 4, 'grade' => 'E']);
-    $index = Livewire::actingAs($user)->test(WorkspaceIndex::class, ['resource' => 'courses', 'parentId' => $semester->id])->assertSee('4.00')->assertDontSee('RAHASIA');
+    $index = Livewire::actingAs(academicStaff($user))->test(WorkspaceIndex::class, ['resource' => 'courses', 'parentId' => $semester->id])->assertSee('4.00')->assertDontSee('RAHASIA');
     $index->call('deleteRecord', $course->id)->assertSee('Belum tersedia')->assertSee('Data berhasil dihapus.');
     expect($foreignCourse->fresh())->not->toBeNull();
     $index->call('deleteRecord', $foreignCourse->id)->assertStatus(404);
@@ -117,7 +117,7 @@ it('deletes semesters using the existing cascade and redirect', function () {
     $user = User::factory()->create();
     $semester = workspaceSemester($user);
     $semester->courses()->create(['course_name' => 'Cascade', 'credits' => 3]);
-    Livewire::actingAs($user)->test(DeleteRecord::class, ['resource' => 'semesters', 'recordId' => $semester->id])->assertSee('wire:confirm', false)->call('delete')->assertRedirect(route('academic.semesters.index'));
+    Livewire::actingAs(academicStaff($user))->test(DeleteRecord::class, ['resource' => 'semesters', 'recordId' => $semester->id])->assertSee('wire:confirm', false)->call('delete')->assertRedirect(route('academic.semesters.index'));
     expect($user->academicSemesters()->count())->toBe(0);
     $this->assertDatabaseCount('academic_courses', 0);
 });
@@ -151,7 +151,7 @@ it('rejects guests for all new mutation surfaces', function () {
 it('locks resource identity and nested ownership across hydration', function () {
     $user = User::factory()->create();
     $semester = workspaceSemester($user);
-    $component = Livewire::actingAs($user)->test(ResourceForm::class, ['resource' => 'courses', 'parentId' => $semester->id]);
+    $component = Livewire::actingAs(academicStaff($user))->test(ResourceForm::class, ['resource' => 'courses', 'parentId' => $semester->id]);
     expect(fn () => $component->set('parentId', 999))->toThrow(CannotUpdateLockedPropertyException::class);
 });
 it('rechecks authorization after a note changes owner', function () {
@@ -235,7 +235,7 @@ it('renders migrated routes with one Alpine bundle and retained native form cont
     $note = Note::factory()->for($user)->create();
     $course = $semester->courses()->create(['course_name' => 'Math', 'credits' => 3]);
     foreach ([['schedules.create', [], 'schedules.store', []], ['schedules.edit', [$schedule], 'schedules.update', [$schedule]], ['notes.create', [], 'notes.store', []], ['notes.edit', [$note], 'notes.update', [$note]], ['academic.semesters.create', [], 'academic.semesters.store', []], ['academic.semesters.edit', [$semester], 'academic.semesters.update', [$semester]], ['academic.semesters.courses.create', [$semester], 'academic.semesters.courses.store', [$semester]], ['academic.semesters.courses.edit', [$semester, $course], 'academic.semesters.courses.update', [$semester, $course]]] as [$route, $parameters, $action, $actionParameters]) {
-        $response = $this->actingAs($user)->get(route($route, $parameters))->assertOk()->assertSeeLivewire(ResourceForm::class)
+        $response = $this->actingAs(academicStaff($user))->get(route($route, $parameters))->assertOk()->assertSeeLivewire(ResourceForm::class)
             ->assertSee('wire:submit="save"', false)->assertSee('action="'.route($action, $actionParameters).'"', false)->assertSee('name="_token"', false)->assertSee('wire:loading', false);
         $response->assertSee(Vite::asset('resources/js/livewire-demo.js'), false)->assertDontSee(Vite::asset('resources/js/app.js'), false);
     }

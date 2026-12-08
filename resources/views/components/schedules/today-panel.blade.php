@@ -1,6 +1,6 @@
 @props(['schedules', 'clock', 'todaySchedules', 'currentClass', 'nextClass'])
 <section class="weekly-today-panel" aria-labelledby="today-schedule-heading">
-    <header class="weekly-today-heading"><div><p class="workspace-eyebrow">A MOMENT FOR TODAY</p><h2 id="today-schedule-heading">Jadwal Hari Ini</h2></div><div class="weekly-live-date"><time :datetime="clock.isoDate" x-text="clock.dateLabel" datetime="{{ $clock['isoDate'] }}">{{ $clock['dateLabel'] }}</time><span x-text="clock.timeLabel">{{ $clock['timeLabel'] }}</span></div></header>
+    <header class="weekly-today-heading"><div><p class="workspace-eyebrow">AGENDA HARI INI</p><h2 id="today-schedule-heading">Jadwal Hari Ini</h2></div><div class="weekly-live-date"><time :datetime="clock.isoDate" x-text="clock.dateLabel" datetime="{{ $clock['isoDate'] }}">{{ $clock['dateLabel'] }}</time><span x-text="clock.timeLabel">{{ $clock['timeLabel'] }}</span></div></header>
     <div class="weekly-today-content">
         <div class="weekly-next-area">
             <div class="weekly-current-class" x-show="currentClass" @if(!$currentClass) style="display:none" @endif>

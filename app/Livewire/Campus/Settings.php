@@ -67,6 +67,7 @@ class Settings extends CampusComponent
         $this->validate(['currentPassword' => 'required|current_password', 'newPassword' => ['required', 'string', 'confirmed', Password::min(12)->letters()->numbers()]]);
         auth()->user()->forceFill(['password' => Hash::make($this->newPassword), 'remember_token' => Str::random(60)])->save();
         session()->regenerate();
+        session()->put('security.account_stamp', hash('sha256', auth()->user()->password.'|'.auth()->user()->email.'|'.auth()->user()->role));
         $this->reset('currentPassword', 'newPassword', 'newPassword_confirmation');
         $this->message = 'Password berhasil diperbarui.';
     }

@@ -120,7 +120,7 @@ it('returns an empty dashboard state rather than fabricated task statistics', fu
     $this->actingAs(User::factory()->create())->get(route('dashboard'))->assertOk()
         ->assertViewHas('taskStatistics', [
             'total' => 0, 'completed' => 0, 'in_progress' => 0, 'overdue' => 0, 'upcoming' => 0, 'completion_percentage' => 0,
-        ])->assertSee('Belum ada tugas. Banyak kemungkinan.')->assertSee('Belum ada progress');
+        ])->assertSee('Belum ada tugas.')->assertSee('Belum ada progress');
 });
 
 it('refreshes aggregate counts after a completed overdue task moves back to todo', function () {

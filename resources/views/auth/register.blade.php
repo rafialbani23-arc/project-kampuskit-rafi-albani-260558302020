@@ -1,4 +1,4 @@
-<x-auth-layout title="Mulai Cerita Akademikmu" subtitle="Buat akun dan temukan ruang untuk kuliah yang lebih terarah.">
+<x-auth-layout title="Buat akun KampusKit" subtitle="Simpan pekerjaan kuliah dan rencana kampus dalam satu akun.">
     <form method="POST" action="{{ route('register') }}" class="auth-form" x-data="authSubmit" @submit="submit($event)" @pageshow.window="reset()" @pagehide.window="reset()" :aria-busy="submitting.toString()">
         @csrf
         <x-form-field name="name" label="Nama lengkap" autocomplete="name" placeholder="Nama lengkapmu" maxlength="255" autofocus />

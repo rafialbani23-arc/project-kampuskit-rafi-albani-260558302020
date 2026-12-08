@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Http\Controllers\AcademicSemesterController;
 use App\Http\Controllers\NoteController;
 use App\Http\Controllers\ScheduleController;
+use App\Livewire\Concerns\AppliesSearch;
 use App\Models\AcademicSemester;
 use App\Models\Note;
 use App\Models\Schedule;
@@ -19,7 +20,7 @@ use Livewire\WithPagination;
 
 class WorkspaceIndex extends Component
 {
-    use WithPagination;
+    use AppliesSearch, WithPagination;
 
     #[Locked]
     public string $resource;

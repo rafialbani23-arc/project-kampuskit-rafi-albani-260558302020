@@ -1,12 +1,12 @@
 @props(['title', 'subtitle'])
 <x-layout :title="$title" :editorial="true">
     <div class="auth-page">
-        <header class="auth-site-header"><a href="{{ url('/') }}" class="auth-brand" aria-label="KampusKit — beranda"><span aria-hidden="true">K.</span>KampusKit</a><span class="auth-header-note">YOUR ACADEMIC WORKSPACE</span></header>
+        <header class="auth-site-header"><a href="{{ url('/') }}" class="auth-brand" aria-label="KampusKit — beranda"><span aria-hidden="true">K.</span>KampusKit</a><span class="auth-header-note">RUANG MAHASISWA</span></header>
         <main class="auth-stage" id="auth-main">
             <aside class="auth-editorial" aria-label="Tentang KampusKit">
-                <p class="auth-eyebrow">RUANG UNTUK LANGKAH BESARMU</p>
-                <div class="auth-editorial-copy"><h2>Perjalanan kuliah,<br><em>lebih tertata.</em></h2><p>Simpan ide, susun prioritas, dan beri ruang untuk setiap langkah dalam perjalanan akademikmu.</p></div>
-                <div class="auth-orbit" aria-hidden="true"><svg width="260" height="120" viewBox="0 0 260 120" fill="none"><path d="M15 105h230M130 105V15M70 105V65a60 60 0 0 1 120 0v40M95 105V65a35 35 0 0 1 70 0v40" stroke="currentColor" stroke-width="1" /><circle cx="130" cy="15" r="5" fill="currentColor" /></svg><span>A LITTLE STRUCTURE. A WORLD OF POSSIBILITY.</span></div>
+                <p class="auth-eyebrow">KAMPUSKIT</p>
+                <div class="auth-editorial-copy"><h2>Tugas, catatan,<br><em>dan rencana kuliah.</em></h2><p>Buka kembali pekerjaan yang kamu simpan. Lanjutkan dari yang paling penting.</p></div>
+                <x-workspace.sky class="workspace-sky--auth" />
                 <p class="auth-editorial-footer">Satu tempat untuk tugas, catatan, dan rekam akademikmu.</p>
             </aside>
             <section class="auth-form-panel" aria-labelledby="auth-title">
@@ -16,6 +16,6 @@
                 {{ $slot }}
             </section>
         </main>
-        <footer class="auth-page-footer"><span>&copy; {{ now('Asia/Jakarta')->year }} KampusKit</span><span>Teman perjalanan kuliahmu.</span></footer>
+        <footer class="auth-page-footer"><span>&copy; {{ now('Asia/Jakarta')->year }} KampusKit</span><span>Ruang mahasiswa.</span></footer>
     </div>
 </x-layout>

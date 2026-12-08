@@ -15,7 +15,7 @@ class TaskPolicy
 
     public function create(User $user): bool
     {
-        return true;
+        return $user->isAdmin();
     }
 
     public function view(User $user, Task $task): Response
@@ -27,10 +27,17 @@ class TaskPolicy
 
     public function update(User $user, Task $task): Response
     {
-        return $this->view($user, $task);
+        $response = $this->view($user, $task);
+
+        return $response->denied() ? $response : ($task->is_official ? Response::deny('Isi tugas resmi dikelola admin kampus.') : Response::allow());
     }
 
     public function delete(User $user, Task $task): Response
+    {
+        return $this->update($user, $task);
+    }
+
+    public function updateStatus(User $user, Task $task): Response
     {
         return $this->view($user, $task);
     }

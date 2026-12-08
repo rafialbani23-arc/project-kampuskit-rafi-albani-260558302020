@@ -11,7 +11,7 @@ class UpdateTaskStatusRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        Gate::authorize('update', $this->route('task'));
+        Gate::authorize('updateStatus', $this->route('task'));
 
         return true;
     }

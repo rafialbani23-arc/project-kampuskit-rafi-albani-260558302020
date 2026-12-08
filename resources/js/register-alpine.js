@@ -1,3 +1,4 @@
+import { installSelectMenus } from './select-menu.js';
 import { authSubmit } from './auth-submit.js';
 import { academicProgress } from './academic-progress.js';
 import { dashboard } from './dashboard.js';
@@ -8,6 +9,7 @@ import { targetSimulator } from './target-simulator.js';
 import { starRating } from './star-rating.js';
 
 export function registerAlpine(Alpine) {
+    installSelectMenus();
     Alpine.data('authSubmit', authSubmit);
     Alpine.data('academicProgress', academicProgress);
     Alpine.data('dashboard', dashboard);

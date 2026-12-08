@@ -8,24 +8,41 @@
             <x-icon name="panel" size="19" />
         </button>
         <nav aria-label="Breadcrumb" class="workspace-breadcrumb">
-            <span>Workspace</span><span aria-hidden="true">/</span><span aria-current="page">{{ $title }}</span>
+            <span>{{ \App\Support\WorkspaceContext::isAdministration() ? 'KampusKit Admin' : 'KampusKit' }}</span><span aria-hidden="true">/</span><span aria-current="page">{{ $title }}</span>
         </nav>
     </div>
 
     <div class="topbar-tools">
-        <button type="button" class="workspace-icon-button mobile-search-toggle" aria-label="Cari menu"
+        <button type="button" x-ref="searchTrigger" class="workspace-icon-button mobile-search-toggle" aria-label="Cari menu"
             :aria-expanded="searchOpen" aria-controls="workspace-search"
             @click="searchOpen = !searchOpen; $nextTick(() => { if (searchOpen) $refs.menuSearch.focus() })">
             <x-icon name="search" size="19" />
         </button>
-        <form id="workspace-search" x-cloak x-show="searchOpen || desktop" role="search"
-            @submit.prevent="showSearchResults()" @keydown.escape.stop="searchOpen = false"
-            @click.outside="searchOpen = false" class="workspace-search">
+        <form id="workspace-search" x-cloak x-show="searchOpen || desktop" role="search" aria-label="Pencarian menu"
+            @submit.prevent="showSearchResults()" @click.outside="dismissMenuSearch()" class="workspace-search" :aria-busy="searchNavigating">
             <label for="menu-search" class="sr-only">Cari menu KampusKit</label>
             <x-icon name="search" size="16" />
-            <input id="menu-search" x-ref="menuSearch" x-model="query" type="search" placeholder="Cari di workspace..."
-                @input="if (desktop && collapsed) setSidebarCollapsed(false)" autocomplete="off">
-            <span class="search-hint" aria-hidden="true">Menu</span>
+            <input id="menu-search" x-ref="menuSearch" x-model="query" type="search" placeholder="Cari menu…"
+                @input="updateMenuSearch($event.target.value)" @focus="searchResultsOpen = true"
+                @keydown="handleMenuSearchKey($event)" role="combobox" aria-autocomplete="list"
+                aria-controls="workspace-search-results" :aria-expanded="searchPopupVisible"
+                :aria-activedescendant="searchPopupVisible && searchResults.length ? 'menu-result-' + searchActiveIndex : null"
+                autocomplete="off" spellcheck="false" maxlength="120">
+            <button type="submit" class="workspace-search-submit" :disabled="searchNavigating" aria-label="Buka hasil pencarian terpilih" title="Buka hasil pencarian (Enter)"><span aria-hidden="true">↵</span></button>
+            <section x-cloak x-show="searchPopupVisible" x-transition.opacity.duration.150ms class="workspace-search-popover" aria-label="Hasil pencarian menu">
+                <div class="workspace-search-caption"><span>Hasil menu</span><span role="status" aria-live="polite" x-text="searchResults.length ? searchResults.length + ' menu ditemukan' : 'Menu tidak ditemukan'"></span></div>
+                <ul id="workspace-search-results" x-ref="searchResults" role="listbox" aria-label="Menu yang cocok">
+                    <template x-for="(result, index) in searchResults" :key="result.href">
+                        <li role="presentation"><a :href="result.href" :id="'menu-result-' + index" :data-result-index="index" role="option"
+                            :aria-selected="searchActiveIndex === index" :class="{ 'is-selected': searchActiveIndex === index }"
+                            @mouseenter="searchActiveIndex = index" @click="searchResultsOpen = false" tabindex="-1">
+                            <span><strong x-text="result.label"></strong><small x-text="result.group"></small></span><span class="search-result-enter" aria-hidden="true">↵</span>
+                        </a></li>
+                    </template>
+                </ul>
+                <p class="workspace-search-empty" x-show="searchResults.length === 0">Coba kata lain, misalnya tugas, jadwal, catatan, atau kontak.</p>
+                <p class="workspace-search-help">↑ ↓ pilih menu · Enter buka · Esc tutup</p>
+            </section>
         </form>
 
         <button type="button" @click="toggleTheme()" :aria-label="dark ? 'Aktifkan light mode' : 'Aktifkan dark mode'"
@@ -42,7 +59,7 @@
                 @if(($notificationUnreadCount ?? 0) > 0)<span class="notification-unread-badge" aria-hidden="true" x-show="unreadCount > 0" x-text="unreadCount > 99 ? '99+' : unreadCount">{{ $notificationUnreadCount > 99 ? '99+' : $notificationUnreadCount }}</span>@endif
             </button>
             <section id="notifications-panel" x-cloak x-show="notificationsOpen" x-transition.opacity.duration.200ms class="workspace-dropdown notification-dropdown">
-                <div class="dropdown-heading"><h2>Notifikasi</h2><span class="workspace-eyebrow">INBOX</span></div>
+                <div class="dropdown-heading"><h2>Notifikasi</h2><span class="workspace-eyebrow">TERBARU</span></div>
                 @if(($notificationPreview ?? collect())->isEmpty())
                     <div class="notification-empty"><x-icon name="bell" size="23" /><p>Belum ada notifikasi.</p><span>Pengingat deadline akan ditampilkan di sini.</span></div>
                 @else
@@ -60,7 +77,7 @@
                 <x-dashboard.avatar /><x-icon name="down" size="12" class="profile-chevron" />
             </button>
             <div id="profile-panel" x-cloak x-show="profileOpen" x-transition.opacity.duration.200ms class="workspace-dropdown profile-dropdown">
-                <div class="dropdown-profile-copy"><p>{{ auth()->user()->name }}</p><span>{{ auth()->user()->email }}</span></div>
+                <a class="dropdown-footnote" href="{{ route('campus.settings') }}">Pengaturan akun</a><div class="dropdown-profile-copy"><p>{{ auth()->user()->name }}</p><span>{{ auth()->user()->email }}</span></div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="workspace-logout"><x-icon name="logout" size="17" />Keluar dari akun</button>

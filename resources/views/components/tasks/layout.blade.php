@@ -12,7 +12,7 @@
     <main class="mx-auto max-w-5xl px-6 py-10">
         <h1 class="mb-7 break-words text-2xl font-semibold">{{ $title }}</h1>
         @if(session('status'))
-            <p role="status" class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">{{ session('status') }}</p>
+            <p role="status" class="notes-notice">{{ session('status') }}</p>
         @endif
         {{ $slot }}
     </main>

@@ -5,10 +5,12 @@
         <div class="notes-reading-content">{{ $note->content }}</div>
         <footer class="notes-reading-footer">
             @can('update', $note)
-                <a href="{{ route('notes.edit', $note) }}" class="notes-primary-button"><x-icon name="book" size="16" />Edit catatan</a>
+                <a href="{{ route('notes.edit', $note) }}" class="academic-secondary-button"><x-icon name="book" size="16" />Edit catatan</a>
                 <livewire:delete-record resource="notes" :record-id="$note->id" label="Hapus catatan" />
             @else<p>Catatan publik ini hanya dapat kamu baca. Perubahan hanya dapat dilakukan oleh pemilik.</p>@endcan
         </footer>
     </article>
+    <livewire:note-study-assistant :note-id="$note->id" />
     @if($note->visibility === 'public')<x-notes.rating-panel :note="$note" :user-rating="$userRating" />@endif
+@if($note->visibility === 'public' && $note->user_id !== auth()->id())<x-review-link type="notes" :record="$note->id" />@endif
 </x-notes.layout>

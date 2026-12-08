@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,4 +48,19 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/** Assign the academic authority required by mutation regression fixtures. */
+function academicStaff(User $user): User
+{
+    $user->forceFill(['role' => User::ROLE_ADMIN])->save();
+
+    return $user;
+}
+
+function catalogAdministrator(User $user): User
+{
+    $user->forceFill(['role' => User::ROLE_ADMIN])->save();
+
+    return $user;
 }

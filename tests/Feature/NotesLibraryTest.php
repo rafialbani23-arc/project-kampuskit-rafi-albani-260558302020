@@ -61,9 +61,9 @@ it('preserves the active filters in pagination links', function () {
 
 it('renders meaningful empty and no result states without inventing counts', function () {
     $user = User::factory()->create();
-    $this->actingAs($user)->get(route('notes.index'))->assertOk()->assertSee('Koleksimu dimulai dari satu ide.')->assertSee('0</strong> catatan ditemukan', false);
+    $this->actingAs($user)->get(route('notes.index'))->assertOk()->assertSee('Belum ada catatan pribadi.')->assertSee('0</strong> catatan ditemukan', false);
     $this->get(route('notes.index', ['q' => 'Tidak ditemukan']))->assertOk()->assertSee('Tidak ada catatan yang cocok dengan filter ini.');
-    $this->get(route('notes.index', ['tab' => 'public']))->assertOk()->assertSee('Perspektif baru akan hadir di sini.');
+    $this->get(route('notes.index', ['tab' => 'public']))->assertOk()->assertSee('Belum ada catatan publik.');
 });
 
 it('keeps tabs as keyboard accessible page links with a single active state', function () {

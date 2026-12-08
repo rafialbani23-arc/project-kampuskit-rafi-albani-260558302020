@@ -2,14 +2,16 @@
 
 namespace App\Livewire\Campus;
 
+use App\Livewire\Concerns\AppliesSearch;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\WithPagination;
 
 abstract class Discovery extends CampusComponent
 {
-    use WithPagination;
+    use AppliesSearch, WithPagination;
 
     #[Locked]
     public ?int $editing = null;
@@ -79,6 +81,7 @@ abstract class Discovery extends CampusComponent
 
     public function save(): void
     {
+        Gate::authorize('access-admin');
         $data = $this->formData($this->rulesForForm());
         foreach ($data as $k => $v) {
             if ($v === '') {
@@ -142,6 +145,7 @@ abstract class Discovery extends CampusComponent
 
     public function render()
     {
+        $this->resetValidation(['q', 'category']);
         $v = validator($this->only('q', 'category'), ['q' => 'string|max:120', 'category' => ['nullable', Rule::in(array_keys($this->types()))]]);
         if ($v->fails()) {
             $this->setErrorBag($v->errors());

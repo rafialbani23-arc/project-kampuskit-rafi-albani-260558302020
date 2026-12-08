@@ -24,6 +24,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1');
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+    Route::redirect('/admin/login', '/login')->name('admin.login');
+    Route::post('/admin/login', [AuthenticatedSessionController::class, 'store'])->name('admin.login.store');
 });
 
 Route::middleware(['auth', SyncDeadlineNotifications::class])->group(function () {
@@ -54,3 +56,13 @@ if (app()->environment('local')) {
 }
 
 require __DIR__.'/campus.php';
+
+Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', App\Http\Controllers\Admin\DashboardController::class)->name('dashboard');
+});
+
+require __DIR__.'/admin.php';
+
+require __DIR__.'/security.php';
+
+require __DIR__.'/reviews.php';

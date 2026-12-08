@@ -52,14 +52,14 @@ it('loads the complete owned week without pagination truncation', function () {
 });
 
 it('renders a clear empty list and a protected create form', function () {
-    $this->actingAs(User::factory()->create())->get(route('schedules.index'))->assertOk()->assertSee('Belum ada jadwal kuliah.');
+    $this->actingAs(catalogAdministrator(User::factory()->create()))->get(route('schedules.index'))->assertOk()->assertSee('Belum ada jadwal kuliah.');
     $this->get(route('schedules.create'))->assertOk()->assertSee('name="_token"', false)->assertSee('Senin')->assertSee('Minggu');
 });
 
 it('creates an owned schedule with normalized times and rejects forged ownership', function () {
     $user = User::factory()->create();
     $other = User::factory()->create();
-    $response = $this->actingAs($user)->post(route('schedules.store'), validScheduleData([
+    $response = $this->actingAs(catalogAdministrator($user))->post(route('schedules.store'), validScheduleData([
         'user_id' => $other->id, 'id' => 999999, 'created_at' => '2000-01-01',
     ]))->assertSessionHasNoErrors();
     $schedule = $user->schedules()->sole();
@@ -75,7 +75,7 @@ it('creates an owned schedule with normalized times and rejects forged ownership
 
 it('allows optional schedule fields to be blank', function () {
     $user = User::factory()->create();
-    $this->actingAs($user)->post(route('schedules.store'), validScheduleData(['lecturer' => '', 'room' => '', 'notes' => '']))
+    $this->actingAs(catalogAdministrator($user))->post(route('schedules.store'), validScheduleData(['lecturer' => '', 'room' => '', 'notes' => '']))
         ->assertSessionHasNoErrors();
     $schedule = $user->schedules()->sole();
     expect($schedule->lecturer)->toBeNull();
@@ -166,7 +166,7 @@ dataset('invalid schedule input', [
 ]);
 
 it('validates schedule creation and re-renders invalid old input safely', function (array $overrides, string $field) {
-    $this->actingAs(User::factory()->create())->from(route('schedules.create'))
+    $this->actingAs(catalogAdministrator(User::factory()->create()))->from(route('schedules.create'))
         ->post(route('schedules.store'), validScheduleData($overrides))->assertRedirect(route('schedules.create'))
         ->assertSessionHasErrors($field);
     $this->assertDatabaseCount('schedules', 0);
@@ -184,7 +184,7 @@ it('validates schedule updates without altering persisted data', function (array
 })->with('invalid schedule input');
 
 it('uses Indonesian validation messages for invalid time ranges', function () {
-    $this->actingAs(User::factory()->create())->post(route('schedules.store'), validScheduleData(['end_time' => '09:00']))
+    $this->actingAs(catalogAdministrator(User::factory()->create()))->post(route('schedules.store'), validScheduleData(['end_time' => '09:00']))
         ->assertSessionHasErrors(['end_time' => 'Waktu selesai harus lebih akhir dari waktu mulai pada hari yang sama.']);
 });
 
@@ -199,7 +199,7 @@ dataset('overlapping schedule intervals', [
 it('rejects all overlapping intervals on the same owners day', function (string $start, string $end) {
     $schedule = Schedule::factory()->create(['day_of_week' => 1]);
     $otherUser = User::factory()->create();
-    $this->actingAs($schedule->user)->post(route('schedules.store'), validScheduleData([
+    $this->actingAs(catalogAdministrator($schedule->user))->post(route('schedules.store'), validScheduleData([
         'start_time' => $start, 'end_time' => $end, 'user_id' => $otherUser->id,
     ]))->assertSessionHasErrors(['start_time' => 'Jadwal bentrok dengan jadwal kuliah lain pada hari dan waktu yang sama.']);
     $this->assertDatabaseCount('schedules', 1);
@@ -217,7 +217,7 @@ it('rejects moving an existing schedule into another owned interval', function (
 
 it('allows adjacent or separate intervals for creation', function (string $start, string $end) {
     $existing = Schedule::factory()->create(['day_of_week' => 1]);
-    $this->actingAs($existing->user)->post(route('schedules.store'), validScheduleData(['start_time' => $start, 'end_time' => $end]))
+    $this->actingAs(catalogAdministrator($existing->user))->post(route('schedules.store'), validScheduleData(['start_time' => $start, 'end_time' => $end]))
         ->assertSessionHasNoErrors();
     $this->assertDatabaseCount('schedules', 2);
 })->with([['08:00', '09:00'], ['10:30', '11:00'], ['11:00', '12:00']]);
@@ -232,14 +232,14 @@ it('allows moving a schedule next to an existing interval', function (string $st
 
 it('allows identical intervals on another day or for another user', function () {
     $existing = Schedule::factory()->create(['day_of_week' => 1]);
-    $this->actingAs($existing->user)->post(route('schedules.store'), validScheduleData(['day_of_week' => 2]))->assertSessionHasNoErrors();
-    $this->actingAs(User::factory()->create())->post(route('schedules.store'), validScheduleData())->assertSessionHasNoErrors();
+    $this->actingAs(catalogAdministrator($existing->user))->post(route('schedules.store'), validScheduleData(['day_of_week' => 2]))->assertSessionHasNoErrors();
+    $this->actingAs(catalogAdministrator(User::factory()->create()))->post(route('schedules.store'), validScheduleData())->assertSessionHasNoErrors();
     $this->assertDatabaseCount('schedules', 3);
 });
 
 it('accepts all seven ISO weekdays and minute precision', function (int $day) {
     $user = User::factory()->create();
-    $this->actingAs($user)->post(route('schedules.store'), validScheduleData(['day_of_week' => $day, 'start_time' => '00:00', 'end_time' => '00:01']))
+    $this->actingAs(catalogAdministrator($user))->post(route('schedules.store'), validScheduleData(['day_of_week' => $day, 'start_time' => '00:00', 'end_time' => '00:01']))
         ->assertSessionHasNoErrors();
     expect($user->schedules()->sole()->day_of_week)->toBe($day);
 })->with([1, 2, 3, 4, 5, 6, 7]);

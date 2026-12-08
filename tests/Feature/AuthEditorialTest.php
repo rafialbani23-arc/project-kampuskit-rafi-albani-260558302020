@@ -23,7 +23,7 @@ it('renders editorial guest pages with labelled inputs CSRF and accessible indep
     }
     $html = $response->getContent();
     expect(strpos($html, "localStorage.getItem('kampuskit-theme')"))->toBeLessThan(strpos($html, 'rel="stylesheet"'));
-})->with([['/login', 1, 'Selamat Datang Kembali'], ['/register', 2, 'Mulai Cerita Akademikmu']]);
+})->with([['/login', 1, 'Selamat Datang Kembali'], ['/register', 2, 'Buat akun KampusKit']]);
 
 it('preserves safe old input and links password errors to both hint and message', function () {
     $this->followingRedirects()->from('/register')->post('/register', [
@@ -49,5 +49,5 @@ it('preserves native post and password manager fields while providing recoverabl
         expect($input->hasAttribute('disabled'))->toBeFalse();
     }
     expect($xpath->query('//input[@name="email" and @autocomplete="username"]')->length)->toBe(1);
-    expect($xpath->query('//input[@name="password" and @autocomplete="'.($path === '/login' ? 'current-password' : 'new-password').'"]')->length)->toBe(1);
+    expect($xpath->query('//input[@name="password" and @autocomplete="'.($path === '/register' ? 'new-password' : 'current-password').'"]')->length)->toBe(1);
 })->with(['/login', '/register']);

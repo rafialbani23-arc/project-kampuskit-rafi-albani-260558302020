@@ -18,6 +18,7 @@ it('supports topic reply CRUD and escapes all community content', function () {
     expect(ForumReply::count())->toBe(0);
 });
 it('denies foreign reply changes and rate limits repeated posting', function () {
+    $this->freezeTime();
     $u = User::factory()->create();
     $c = Livewire::actingAs($u)->test(Forum::class)->set('form.title', 't')->set('form.body', 'b')->call('save');
     $t = ForumTopic::sole();
@@ -29,4 +30,5 @@ it('denies foreign reply changes and rate limits repeated posting', function () 
         $c->set('reply', 'x')->call('saveReply');
     }$c->assertHasErrors('reply');
     expect(ForumReply::count())->toBeLessThanOrEqual(10);
+    $this->travelBack();
 });

@@ -27,9 +27,9 @@ function academicFixture(): array
     return [$user, $semester, $course];
 }
 
-it('allows the owner to create read update and delete a semester', function () {
+it('allows authorized staff to create read update and delete a semester', function () {
     $user = User::factory()->create();
-    $this->actingAs($user)->get('/academic/semesters/create')->assertOk()->assertSee('name="_token"', false);
+    $this->actingAs(academicStaff($user))->get('/academic/semesters/create')->assertOk()->assertSee('name="_token"', false);
     $this->post('/academic/semesters', semesterData())->assertRedirect();
     $semester = $user->academicSemesters()->sole();
     expect($semester->user->is($user))->toBeTrue();
@@ -42,11 +42,11 @@ it('allows the owner to create read update and delete a semester', function () {
     $this->assertModelMissing($semester);
 });
 
-it('allows the owner to manage courses without affecting other academic data', function () {
+it('allows authorized staff to manage courses without affecting other academic data', function () {
     [$user, $semester] = academicFixture();
     [, $otherSemester, $otherCourse] = academicFixture();
     $url = '/academic/semesters/'.$semester->id.'/courses';
-    $this->actingAs($user)->get($url)->assertRedirect();
+    $this->actingAs(academicStaff($user))->get($url)->assertRedirect();
     $this->get($url.'/create')->assertOk()->assertSee('name="_token"', false);
     $this->post($url, array_replace(courseData(), ['grade' => null]))->assertRedirect();
     $course = $semester->courses()->latest('id')->first();
@@ -66,7 +66,7 @@ it('allows the owner to manage courses without affecting other academic data', f
 it('validates semester input for both writes', function ($field, $value) {
     [$user, $semester] = academicFixture();
     $data = array_replace(semesterData(), [$field => $value]);
-    $this->actingAs($user)->postJson('/academic/semesters', $data)->assertUnprocessable()->assertJsonValidationErrors($field);
+    $this->actingAs(academicStaff($user))->postJson('/academic/semesters', $data)->assertUnprocessable()->assertJsonValidationErrors($field);
     $this->putJson('/academic/semesters/'.$semester->id, $data)->assertUnprocessable()->assertJsonValidationErrors($field);
     expect($semester->fresh()->name)->toBe('Semester 1');
 })->with([
@@ -79,7 +79,7 @@ it('validates course input for both writes', function ($field, $value) {
     [$user, $semester, $course] = academicFixture();
     $url = '/academic/semesters/'.$semester->id.'/courses';
     $data = array_replace(courseData(), [$field => $value]);
-    $this->actingAs($user)->postJson($url, $data)->assertUnprocessable()->assertJsonValidationErrors($field);
+    $this->actingAs(academicStaff($user))->postJson($url, $data)->assertUnprocessable()->assertJsonValidationErrors($field);
     $this->putJson($url.'/'.$course->id, $data)->assertUnprocessable()->assertJsonValidationErrors($field);
     expect($course->fresh()->grade)->toBe('AB');
 })->with([
@@ -90,7 +90,7 @@ it('validates course input for both writes', function ($field, $value) {
 
 it('uses the single integer grade scale for all supported grades', function ($grade, $points) {
     [$user, $semester] = academicFixture();
-    $this->actingAs($user)->post('/academic/semesters/'.$semester->id.'/courses', array_replace(courseData(), ['grade' => $grade, 'credits' => 1]))->assertRedirect();
+    $this->actingAs(academicStaff($user))->post('/academic/semesters/'.$semester->id.'/courses', array_replace(courseData(), ['grade' => $grade, 'credits' => 1]))->assertRedirect();
     expect($semester->courses()->latest('id')->first()->gradePoints())->toBe($points);
     expect(AcademicGrade::from($grade)->points())->toBe($points);
     expect(AcademicGrade::SCALE)->toBe(100);
@@ -137,7 +137,7 @@ it('requires authentication on every resource action', function () {
 
 it('rejects forged ownership and parent IDs on create and update', function () {
     [$user, $semester, $course] = academicFixture();
-    $this->actingAs($user)->postJson('/academic/semesters', semesterData() + ['user_id' => 999])->assertUnprocessable()->assertJsonValidationErrors('user_id');
+    $this->actingAs(academicStaff($user))->postJson('/academic/semesters', semesterData() + ['user_id' => 999])->assertUnprocessable()->assertJsonValidationErrors('user_id');
     $this->putJson('/academic/semesters/'.$semester->id, semesterData() + ['user_id' => null])->assertUnprocessable()->assertJsonValidationErrors('user_id');
     foreach (['user_id', 'academic_semester_id'] as $field) {
         $url = '/academic/semesters/'.$semester->id.'/courses';
@@ -154,7 +154,7 @@ it('enforces foreign keys and cascades without affecting other users', function 
     expect(DB::connection()->getDatabaseName())->toBe(':memory:');
     expect((int) DB::selectOne('PRAGMA foreign_keys')->foreign_keys)->toBe(1);
     expect(fn () => DB::table('academic_courses')->insert(['academic_semester_id' => 999999, 'course_name' => 'Orphan', 'credits' => 3]))->toThrow(QueryException::class);
-    $this->actingAs($user)->delete('/academic/semesters/'.$semester->id)->assertRedirect();
+    $this->actingAs(academicStaff($user))->delete('/academic/semesters/'.$semester->id)->assertRedirect();
     $this->assertModelMissing($course);
     $this->assertModelExists($otherCourse);
     $this->assertModelExists($otherSemester);
@@ -163,7 +163,7 @@ it('enforces foreign keys and cascades without affecting other users', function 
 it('supports repeating a course in another semester and optional fields', function () {
     [$user, $semester] = academicFixture();
     $other = $user->academicSemesters()->create(array_replace(semesterData(), ['semester_number' => 14]));
-    $this->actingAs($user)->post('/academic/semesters/'.$other->id.'/courses', ['course_name' => 'Basis Data', 'credits' => 6])->assertRedirect();
+    $this->actingAs(academicStaff($user))->post('/academic/semesters/'.$other->id.'/courses', ['course_name' => 'Basis Data', 'credits' => 6])->assertRedirect();
     $course = $other->courses()->sole();
     expect($course->grade)->toBeNull();
     expect($course->course_code)->toBeNull();
@@ -176,7 +176,7 @@ it('escapes user controlled academic text in lists details and edit forms', func
     $course->update(['course_name' => $script, 'course_code' => $script]);
     $base = '/academic/semesters/'.$semester->id;
     foreach (['/academic/semesters', $base, $base.'/edit', $base.'/courses/'.$course->id, $base.'/courses/'.$course->id.'/edit'] as $path) {
-        $this->actingAs($user)->get($path)->assertOk()->assertSee($script)->assertDontSee($script, false);
+        $this->actingAs(academicStaff($user))->get($path)->assertOk()->assertSee($script)->assertDontSee($script, false);
     }
 });
 

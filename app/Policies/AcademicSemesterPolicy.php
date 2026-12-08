@@ -15,21 +15,21 @@ class AcademicSemesterPolicy
 
     public function create(User $user): bool
     {
-        return true;
+        return $user->managesAcademics();
     }
 
     public function view(User $user, AcademicSemester $semester): Response
     {
-        return $user->id === $semester->user_id ? Response::allow() : Response::denyAsNotFound();
+        return ($user->id === $semester->user_id || ($user->managesAcademics() && $semester->user->role === User::ROLE_USER)) ? Response::allow() : Response::denyAsNotFound();
     }
 
     public function update(User $user, AcademicSemester $semester): Response
     {
-        return $this->view($user, $semester);
+        return $user->managesAcademics() ? $this->view($user, $semester) : ($user->id === $semester->user_id ? Response::deny() : Response::denyAsNotFound());
     }
 
     public function delete(User $user, AcademicSemester $semester): Response
     {
-        return $this->view($user, $semester);
+        return $user->managesAcademics() ? $this->view($user, $semester) : ($user->id === $semester->user_id ? Response::deny() : Response::denyAsNotFound());
     }
 }

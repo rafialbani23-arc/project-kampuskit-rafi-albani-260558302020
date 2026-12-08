@@ -133,3 +133,25 @@ test('clock refreshes periodically and on visibility changes and cleans up its l
     assert.equal(removed, true);
     delete globalThis.document;
 });
+
+test('Livewire remains the filter source after refreshing schedule items or recreating Alpine state', () => {
+    let filters = { q: 'Aljabar', day: '' };
+    const items = [
+        { id: 1, course_name: 'Aljabar', day_of_week: 1, start_time: '09:00', end_time: '10:00' },
+        { id: 2, course_name: 'Sejarah', day_of_week: 2, start_time: '09:00', end_time: '10:00' },
+    ];
+    const options = { getFilters: () => filters };
+    const board = weeklySchedule(items, sundayClock, options);
+    assert.deepEqual(board.filteredSchedules.map(item => item.id), [1]);
+    board.items = [...items];
+    assert.equal(board.countInDay(1), 1);
+    filters = { q: 'Tidak ada', day: '' };
+    assert.equal(board.filteredSchedules.length, 0);
+    const recreated = weeklySchedule(items, sundayClock, options);
+    assert.equal(recreated.filteredSchedules.length, 0);
+    filters = { q: '', day: '2' };
+    assert.deepEqual(recreated.filteredSchedules.map(item => item.id), [2]);
+    assert.equal(recreated.activeFilters.day, '2');
+    filters = { q: '', day: '' };
+    assert.equal(recreated.filteredSchedules.length, 2);
+});

@@ -89,7 +89,7 @@ it('reflects grade credits create delete and semester deletion immediately witho
     $other = $semester->courses()->latest('id')->first();
     $calculator = app(AcademicGpaCalculator::class);
     $url = route('academic.semesters.courses.update', [$semester, $course]);
-    $this->actingAs($user);
+    $this->actingAs(academicStaff($user));
     expect($calculator->forUser($user)['gpa'])->toBe('3.50');
     $this->put($url, ['course_name' => 'Kuliah', 'credits' => 3, 'grade' => 'B'])->assertRedirect();
     expect($calculator->forUser($user)['gpa'])->toBe('2.75');

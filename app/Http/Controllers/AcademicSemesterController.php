@@ -6,6 +6,7 @@ use App\Http\Requests\AcademicSemesterRequest;
 use App\Models\AcademicSemester;
 use App\Services\AcademicGpaCalculator;
 use App\Services\AcademicProgressService;
+use App\Services\AcademicRecordWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -45,7 +46,7 @@ class AcademicSemesterController extends Controller
 
     public function store(AcademicSemesterRequest $request): RedirectResponse
     {
-        $semester = $request->user()->academicSemesters()->create($request->validated());
+        $semester = app(AcademicRecordWriter::class)->saveSemester($request->user()->academicSemesters()->make(), $request->validated());
 
         return to_route('academic.semesters.show', $semester)->with('status', 'Semester berhasil ditambahkan.');
     }
@@ -69,7 +70,7 @@ class AcademicSemesterController extends Controller
 
     public function update(AcademicSemesterRequest $request, AcademicSemester $semester): RedirectResponse
     {
-        $semester->update($request->validated());
+        app(AcademicRecordWriter::class)->saveSemester($semester, $request->validated());
 
         return to_route('academic.semesters.show', $semester)->with('status', 'Semester berhasil diperbarui.');
     }
@@ -77,7 +78,7 @@ class AcademicSemesterController extends Controller
     public function destroy(AcademicSemester $semester): RedirectResponse
     {
         Gate::authorize('delete', $semester);
-        $semester->delete();
+        app(AcademicRecordWriter::class)->deleteSemester($semester);
 
         return to_route('academic.semesters.index')->with('status', 'Semester beserta mata kuliahnya berhasil dihapus.');
     }

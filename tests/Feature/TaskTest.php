@@ -51,7 +51,7 @@ it('renders an informative empty task list', function () {
 });
 
 it('shows a create form with medium and todo as defaults', function () {
-    $this->actingAs(User::factory()->create())->get(route('tasks.create'))->assertOk()
+    $this->actingAs(catalogAdministrator(User::factory()->create()))->get(route('tasks.create'))->assertOk()
         ->assertViewHas('task', fn ($task) => $task->priority === 'medium' && $task->status === 'todo')
         ->assertSee('name="_token"', false);
 });
@@ -59,7 +59,7 @@ it('shows a create form with medium and todo as defaults', function () {
 it('creates an owned task and ignores forged ownership and other unvalidated attributes', function () {
     $user = User::factory()->create();
     $other = User::factory()->create();
-    $response = $this->actingAs($user)->post(route('tasks.store'), validTaskData([
+    $response = $this->actingAs(catalogAdministrator($user))->post(route('tasks.store'), validTaskData([
         'user_id' => $other->id, 'id' => 99999, 'created_at' => '2000-01-01',
     ]))->assertSessionHasNoErrors();
 
@@ -76,7 +76,7 @@ it('creates an owned task and ignores forged ownership and other unvalidated att
 
 it('allows nullable description and deadline', function () {
     $user = User::factory()->create();
-    $this->actingAs($user)->post(route('tasks.store'), validTaskData(['description' => '', 'deadline' => '']))
+    $this->actingAs(catalogAdministrator($user))->post(route('tasks.store'), validTaskData(['description' => '', 'deadline' => '']))
         ->assertSessionHasNoErrors();
     $task = $user->tasks()->sole();
     expect($task->description)->toBeNull();
@@ -85,7 +85,7 @@ it('allows nullable description and deadline', function () {
 
 it('accepts each supported priority and status', function (string $priority, string $status) {
     $user = User::factory()->create();
-    $this->actingAs($user)->post(route('tasks.store'), validTaskData(compact('priority', 'status')))
+    $this->actingAs(catalogAdministrator($user))->post(route('tasks.store'), validTaskData(compact('priority', 'status')))
         ->assertSessionHasNoErrors();
     $this->assertDatabaseHas('tasks', ['user_id' => $user->id, 'priority' => $priority, 'status' => $status]);
 })->with([['low', 'todo'], ['medium', 'in_progress'], ['high', 'done']]);
@@ -161,7 +161,7 @@ dataset('invalid task input', [
 ]);
 
 it('validates task creation with Indonesian messages without saving invalid data', function (array $overrides, string $field, string $message) {
-    $this->actingAs(User::factory()->create())->from(route('tasks.create'))
+    $this->actingAs(catalogAdministrator(User::factory()->create()))->from(route('tasks.create'))
         ->post(route('tasks.store'), validTaskData($overrides))
         ->assertRedirect(route('tasks.create'))->assertSessionHasErrors([$field => $message]);
     $this->assertDatabaseCount('tasks', 0);

@@ -1,0 +1,118 @@
+/* Shared desktop/mobile alignment. Shell state and Livewire bindings stay unchanged. */
+.workspace .workspace-main { max-width: 1480px; padding-inline: clamp(20px,3vw,40px); }
+.workspace .workspace-topbar { gap: 12px; }
+.workspace .topbar-location { flex: 1; }
+.workspace .workspace-breadcrumb { min-width: 0; }
+.workspace .workspace-breadcrumb span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.workspace .topbar-tools { flex-shrink: 0; }
+.workspace .workspace-main :is(.workspace-page-heading,.notes-page-heading,.weekly-page-heading,.academic-heading,.kanban-page-heading,.notification-page-heading) { gap: 20px; margin-bottom: 24px; }
+.workspace .workspace-main :is(.workspace-page-heading,.notes-page-heading,.weekly-page-heading,.academic-heading,.kanban-page-heading,.notification-page-heading) > div:first-child { min-width: 0; }
+.workspace .workspace-main :is(.academic-actions,.workspace-page-actions,.notes-editor-actions,.editor-actions,.task-detail-primary-actions) { min-width: 0; gap: 12px; flex-wrap: wrap; }
+.workspace .workspace-main :is(.academic-actions,.workspace-page-actions) > a { text-align: center; white-space: normal; line-height: 1.5; }
+.workspace .workspace-main :is(.campus-record-editor,#marketplace-editor,.notes-editor,.academic-form,.editor-card,.task-detail-card) { min-width: 0; }
+.workspace .workspace-main :is(.campus-fields,.academic-form-fields,.editor-fields) { gap: 22px; }
+.workspace .workspace-main :is(.editor-field,.notes-form-field) { min-width: 0; }
+.workspace .workspace-main :is(.editor-field,.notes-form-field) :is(input:not([type=checkbox]):not([type=range]),select,textarea) { max-width: 100%; min-width: 0; line-height: 1.6; }
+.workspace .workspace-main :is(.editor-field,.notes-form-field) label { line-height: 1.6; }
+.workspace .workspace-main :is(.notes-field-error,.editor-field-error,.editor-field-hint,.notes-field-meta,.campus-meta) { overflow-wrap: anywhere; }
+.workspace .workspace-main :is(.campus-grid,.notes-library-grid,.academic-semester-grid,.dashboard-content-grid,.target-simulator-grid) > * { min-width: 0; }
+.workspace .workspace-main :is(.campus-actions,.academic-row-actions,.notes-card-actions,.weekly-class-actions) { row-gap: 10px; }
+.workspace .workspace-main .notes-pagination { flex-wrap: wrap; gap: 12px; padding-block: 18px; }
+.workspace .workspace-main .notes-pagination :is(a,span) { min-height: 44px; display: inline-flex; align-items: center; }
+.workspace .workspace-main .workspace-table-scroll { position: relative; max-width: 100%; scrollbar-width: thin; }
+.workspace .workspace-main .workspace-table :is(th,td) { padding-block: 14px; }
+.workspace .workspace-main .workspace-table td:not(.numeric) { overflow-wrap: anywhere; max-width: 320px; }
+.workspace .workspace-main .workspace-table time { white-space: nowrap; }
+.workspace .workspace-main .kanban-board { grid-template-columns: minmax(0,1fr); }
+.workspace .workspace-main .admin-search { margin-top: 22px; }
+.workspace .workspace-main .admin-statistics strong { line-height: 1.25; }
+.dashboard-body .auth-page { max-width: 1160px; }
+.dashboard-body .auth-page .auth-form-panel { min-width: 0; }
+.dashboard-body .auth-page .auth-form-panel h1 { line-height: 1.25; overflow-wrap: anywhere; }
+@media(min-width:900px) {
+    .workspace .workspace-main .kanban-board { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(min-width:1280px) {
+    .workspace .workspace-main .kanban-board { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(min-width:1024px) and (max-width:1199px) {
+    .workspace .workspace-main .dashboard-content-grid { grid-template-columns: minmax(0,1fr); }
+    .workspace .workspace-main .dashboard-secondary { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+    .workspace .workspace-main .workspace-closing-note { grid-column: 1/-1; }
+    .workspace .workspace-main .editor-card-body { grid-template-columns: minmax(0,1fr); }
+    .workspace .workspace-main .editor-planning { border-left: 0; border-top: 1px solid var(--ws-border); border-radius: 0; }
+}
+@media(max-width:767px) {
+    .workspace .workspace-main { padding: 20px 16px 36px; }
+    .workspace .workspace-topbar { padding-inline: 12px; gap: 8px; }
+    .workspace .workspace-icon-button { width: 44px; height: 44px; }
+    .workspace .topbar-tools { gap: 2px; }
+    .workspace .topbar-divider { margin-inline: 3px; }
+    .workspace .workspace-main :is(.workspace-page-heading,.notes-page-heading,.weekly-page-heading,.academic-heading,.kanban-page-heading,.notification-page-heading) { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+    .workspace .workspace-main :is(.academic-actions,.workspace-page-actions) { display: grid; grid-template-columns: minmax(0,1fr); width: 100%; gap: 10px; }
+    .workspace .workspace-main :is(.academic-actions,.workspace-page-actions) > a,
+    .workspace .workspace-main :is(.weekly-page-heading,.notes-page-heading,.kanban-page-heading) > a { width: 100%; min-height: 44px; justify-content: center; }
+    .workspace .workspace-main :is(.notes-card,.academic-semester-card,.campus-panel) { padding: 20px; }
+    .workspace .workspace-main :is(.academic-row-actions,.notes-card-actions,.weekly-class-actions) { flex-wrap: wrap; }
+    .workspace .workspace-main .editor-card-body { grid-template-columns: minmax(0,1fr); }
+    .workspace .workspace-main .editor-card-body > section { padding: 22px 20px; }
+    .workspace .workspace-main .editor-planning { border-left: 0; border-top: 1px solid var(--ws-border); border-radius: 0; }
+    .workspace .workspace-main .editor-field-row { grid-template-columns: minmax(0,1fr); gap: 20px; }
+    .workspace .workspace-main :is(.editor-actions,.notes-editor-actions) { padding: 18px 20px; }
+    .workspace .workspace-main .editor-actions > p { flex-basis: 100%; margin-left: 0; }
+    .workspace .workspace-main :is(.editor-field,.notes-form-field) :is(input:not([type=checkbox]):not([type=range]),select,textarea),
+    .workspace .workspace-main :is(.campus-filters,.notes-library-filters,.weekly-filters,.kanban-filters) :is(input:not([type=checkbox]),select),
+    .workspace .workspace-main .admin-search input { font-size: 16px; }
+    .workspace .workspace-main .notes-form-field textarea { min-height: 220px; }
+    .workspace .workspace-main :is(.notes-reading-content,.campus-text) { line-height: 1.8; }
+    .workspace .workspace-main .dashboard-primary,.workspace .workspace-main .dashboard-secondary { gap: 20px; }
+    .workspace .workspace-main .dashboard-class-highlight { margin-inline: 18px; padding: 16px; }
+    .workspace .workspace-main .dashboard-agenda-list { padding-inline: 18px; }
+    .workspace .workspace-main .task-detail-actions { gap: 14px; }
+    .workspace .workspace-main .task-detail-primary-actions { width: 100%; }
+    .workspace .workspace-main .task-detail-primary-actions > a:first-child { flex: 1; justify-content: center; }
+    .workspace .workspace-main .admin-search > div { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+    .workspace .workspace-main .admin-search input { width: 100%; }
+    .workspace .workspace-main .admin-search a { min-height: 44px; display: inline-flex; align-items: center; }
+    .workspace .workspace-footer { padding-inline: 16px; flex-wrap: wrap; gap: 10px; }
+    .dashboard-body .auth-page { width: calc(100% - 32px); padding-top: 22px; }
+    .dashboard-body .auth-page .auth-form-panel { padding: 28px 22px; }
+    .dashboard-body .auth-page .auth-page-footer { gap: 12px; flex-wrap: wrap; }
+}
+@media(max-width:374px) {
+    .workspace .workspace-main { padding-inline: 12px; }
+    .workspace .workspace-main .dashboard-stats-grid { grid-template-columns: minmax(0,1fr); }
+    .workspace .workspace-main .dashboard-deadline-list li { flex-direction: column; }
+    .workspace .workspace-main .dashboard-deadline { text-align: left; }
+    .workspace .workspace-main .notes-pagination p { flex-basis: 100%; order: 1; }
+    .workspace .topbar-divider { display: none; }
+}
+
+/* Academic overview: one breadcrumb, a separate toolbar, and compact aligned metrics. */
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-breadcrumb { display: none; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-heading { margin-bottom: 24px; padding: 20px 24px; }
+.workspace .workspace-main .academic-overview-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 16px; }
+.workspace .workspace-main .academic-overview-toolbar h2 { font-family: var(--ws-body); font-size: 17px; line-height: 1.45; font-weight: 500; }
+.workspace .workspace-main .academic-overview-toolbar p { font-size: 12px; line-height: 1.7; color: var(--ws-readable); margin-top: 4px; }
+.workspace .workspace-main .academic-overview-toolbar button { flex-shrink: 0; font-size: 12px; padding: 9px 12px; min-height: 40px; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-overview { gap: 12px; margin-bottom: 24px; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric { display: grid; grid-template-rows: auto auto 1fr; padding: 18px 20px; border-radius: 14px; background: var(--ws-surface); }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric > div { min-height: 22px; align-items: start; font-size: 12px; line-height: 1.6; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric > div svg { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric strong { font-family: var(--ws-display); font-size: 30px; line-height: 1.2; margin: 12px 0 10px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric p { font-size: 12px; line-height: 1.6; max-width: 42ch; margin: 0; align-self: end; }
+.workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric:nth-child(4) { background: var(--ws-blue-wash); border-color: var(--ws-blue-line); }
+@media(min-width:768px) { .workspace .workspace-main[data-page="academic.semesters.index"] .academic-overview { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width:767px) {
+    .workspace .workspace-main .academic-overview-toolbar { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .workspace .workspace-main .academic-overview-toolbar button { min-height: 44px; }
+    .workspace .workspace-main[data-page="academic.semesters.index"] .academic-overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric { padding: 16px; }
+    .workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric > div { min-height: 38px; }
+    .workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric strong { font-size: 28px; }
+}
+@media(max-width:359px) { .workspace .workspace-main[data-page="academic.semesters.index"] .academic-overview { grid-template-columns: minmax(0,1fr); } .workspace .workspace-main[data-page="academic.semesters.index"] .academic-metric > div { min-height: 0; } }
+@media(max-width:767px) {
+    .workspace .workspace-main .academic-heading { justify-content: flex-start; }
+    .workspace .workspace-main .academic-heading > div:first-child { flex: 0 1 auto; }
+}

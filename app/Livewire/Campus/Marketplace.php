@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Campus;
 
+use App\Livewire\Concerns\AppliesSearch;
 use App\Models\CampusPreference;
 use App\Models\MarketListing;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +14,7 @@ use Livewire\WithPagination;
 
 class Marketplace extends CampusComponent
 {
-    use WithFileUploads,WithPagination;
+    use AppliesSearch, WithFileUploads, WithPagination;
 
     #[Locked]
     public ?int $editing = null;
@@ -32,6 +33,13 @@ class Marketplace extends CampusComponent
     public $photo;
 
     public array $form = ['title' => '', 'description' => '', 'category' => 'books', 'price' => '', 'status' => 'available', 'contact_type' => 'email', 'contact_value' => '', 'allow_contact' => false];
+
+    public function resetFilters(): void
+    {
+        $this->reset('q', 'category', 'status', 'maxPrice');
+        $this->resetValidation(['q', 'category', 'status', 'maxPrice']);
+        $this->resetPage();
+    }
 
     public function updatedQ(): void
     {
@@ -63,7 +71,7 @@ class Marketplace extends CampusComponent
 
     public function save(): void
     {
-        $data = $this->formData(['title' => 'required|string|max:255', 'description' => 'required|string|max:10000', 'category' => ['required', Rule::in(array_keys(MarketListing::CATEGORIES))], 'price' => 'required|integer|min:0|max:100000000', 'status' => 'required|in:available,sold', 'contact_type' => 'required|in:email,phone', 'contact_value' => $this->form['contact_type'] === 'phone' ? 'required|regex:/^\+?[0-9]{6,15}$/' : 'required|email|max:255', 'allow_contact' => 'required|boolean']);
+        $data = $this->formData(['title' => 'required|string|max:255', 'description' => 'required|string|max:10000', 'category' => ['required', Rule::in(array_keys(MarketListing::CATEGORIES))], 'price' => 'required|integer|min:0', 'status' => 'required|in:available,sold', 'contact_type' => 'required|in:email,phone', 'contact_value' => $this->form['contact_type'] === 'phone' ? 'required|regex:/^\+?[0-9]{6,15}$/' : 'required|email|max:255', 'allow_contact' => 'required|boolean']);
         $this->validate(['photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=3000,max_height=3000']);
         $old = $this->editing ? $this->owned(MarketListing::class, $this->editing) : null;
         $oldPath = $old?->image_path;
@@ -122,7 +130,8 @@ class Marketplace extends CampusComponent
 
     public function render()
     {
-        $v = validator($this->only('q', 'category', 'status', 'maxPrice'), ['q' => 'string|max:120', 'category' => ['nullable', Rule::in(array_keys(MarketListing::CATEGORIES))], 'status' => 'nullable|in:available,sold', 'maxPrice' => 'nullable|integer|min:0|max:100000000']);
+        $this->resetValidation(['q', 'category', 'status', 'maxPrice']);
+        $v = validator($this->only('q', 'category', 'status', 'maxPrice'), ['q' => 'string|max:120', 'category' => ['nullable', Rule::in(array_keys(MarketListing::CATEGORIES))], 'status' => 'nullable|in:available,sold', 'maxPrice' => 'nullable|integer|min:0']);
         if ($v->fails()) {
             $this->setErrorBag($v->errors());
         }

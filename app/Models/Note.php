@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ModeratedContent;
 use Database\Factories\NoteFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -15,6 +16,8 @@ class Note extends Model
 {
     /** @use HasFactory<NoteFactory> */
     use HasFactory;
+
+    use ModeratedContent;
 
     public const VISIBILITIES = ['private', 'public'];
 

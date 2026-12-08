@@ -23,7 +23,7 @@ it('hydrates weekly Alpine presentation from the same Livewire URL filters', fun
     $user = User::factory()->create();
     $user->schedules()->create(['course_name' => 'Basis Data', 'day_of_week' => 2, 'start_time' => '09:00', 'end_time' => '10:00']);
     $this->actingAs($user)->get('/schedules?q=Basis&day=2')->assertOk()
-        ->assertSee('applyWorkspaceFilters($wire.filters)', false)->assertSee("\$watch('\$wire.filters'", false)
+        ->assertSee('getFilters: () => $wire.filters', false)->assertSee('!activeFilters.day || Number(activeFilters.day)', false)
         ->assertSee('wire:model.live.debounce.350ms="filters.q"', false)->assertDontSee('x-model.debounce.180ms="search"', false);
 });
 

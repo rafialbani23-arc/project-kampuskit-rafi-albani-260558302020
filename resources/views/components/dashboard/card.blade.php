@@ -6,7 +6,7 @@
             <h2>{{ $title }}</h2>
             @if($subtitle)<p class="card-subtitle">{{ $subtitle }}</p>@endif
         </div>
-        @if($icon)<x-icon :name="$icon" size="18" class="card-heading-icon" />@endif
+
     </header>
     {{ $slot }}
 </section>

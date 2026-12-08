@@ -51,7 +51,7 @@ it('keeps overview totals independent of pagination without per card queries', f
 it('marks academic sidebar navigation active and provides labelled responsive forms', function () {
     $user = User::factory()->create();
     $semester = $user->academicSemesters()->create(['name' => 'Semester 1', 'academic_year' => '2026/2027', 'semester_number' => 1]);
-    $response = $this->actingAs($user)->get(route('academic.semesters.create'))->assertOk();
+    $response = $this->actingAs(academicStaff($user))->get(route('academic.semesters.create'))->assertOk();
     $dom = new DOMDocument;
     @$dom->loadHTML($response->getContent());
     $xpath = new DOMXPath($dom);
@@ -76,7 +76,7 @@ it('keeps semester summaries complete when course lists are paginated', function
 
 it('retains invalid form input and associates error messages with controls', function () {
     $user = User::factory()->create();
-    $this->actingAs($user)->followingRedirects()->from(route('academic.semesters.create'))
+    $this->actingAs(academicStaff($user))->followingRedirects()->from(route('academic.semesters.create'))
         ->post(route('academic.semesters.store'), [
             'name' => 'Semester percobaan', 'academic_year' => '2026/2029', 'semester_number' => 1,
         ])->assertOk()->assertSee('Tahun akademik harus berurutan')

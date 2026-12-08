@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Campus;
 
+use App\Livewire\Concerns\AppliesSearch;
 use App\Models\ForumReply;
 use App\Models\ForumTopic;
 use Illuminate\Support\Facades\RateLimiter;
@@ -12,7 +13,7 @@ use Livewire\WithPagination;
 
 class Forum extends CampusComponent
 {
-    use WithPagination;
+    use AppliesSearch, WithPagination;
 
     #[Locked]
     public ?int $editing = null;
@@ -37,6 +38,13 @@ class Forum extends CampusComponent
         if (RateLimiter::tooManyAttempts($key, 10)) {
             throw ValidationException::withMessages(['reply' => 'Terlalu banyak kiriman. Tunggu satu menit sebelum mengirim lagi.']);
         }RateLimiter::hit($key, 60);
+    }
+
+    public function resetFilters(): void
+    {
+        $this->reset('q', 'category');
+        $this->resetValidation(['q', 'category']);
+        $this->resetPage();
     }
 
     public function updatedQ(): void
@@ -122,6 +130,7 @@ class Forum extends CampusComponent
 
     public function editReply(int $id): void
     {
+        ForumTopic::findOrFail($this->topicId);
         $r = $this->owned(ForumReply::class, $id);
         abort_unless($r->forum_topic_id === $this->topicId, 404);
         $this->editingReply = $id;
@@ -130,6 +139,7 @@ class Forum extends CampusComponent
 
     public function deleteReply(int $id): void
     {
+        ForumTopic::findOrFail($this->topicId);
         $r = $this->owned(ForumReply::class, $id);
         abort_unless($r->forum_topic_id === $this->topicId, 404);
         $r->delete();
@@ -140,6 +150,7 @@ class Forum extends CampusComponent
 
     public function render()
     {
+        $this->resetValidation(['q', 'category']);
         $v = validator($this->only('q', 'category'), ['q' => 'string|max:120', 'category' => ['nullable', Rule::in(array_keys(ForumTopic::CATEGORIES))]]);
         $q = ForumTopic::withCount('replies');
         if ($v->fails()) {

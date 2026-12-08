@@ -59,13 +59,13 @@ it('blocks direct guest component rendering', function () {
     Livewire::test(IntegrationCounter::class)->assertStatus(404);
 });
 
-it('keeps existing guest and dashboard pages on standalone Alpine without Livewire script injection', function () {
+it('keeps guests on standalone Alpine and dashboard presence on one Livewire Alpine bundle', function () {
     foreach (['/login', '/register'] as $path) {
         $this->get($path)->assertOk()->assertSee(Vite::asset('resources/js/app.js'), false)
             ->assertDontSee('window.livewireScriptConfig', false)->assertDontSee(Vite::asset('resources/js/livewire-demo.js'), false);
     }
     $this->actingAs(User::factory()->create())->get(route('dashboard'))->assertOk()
-        ->assertSee(Vite::asset('resources/js/app.js'), false)->assertDontSee('window.livewireScriptConfig', false);
+        ->assertSee(Vite::asset('resources/js/livewire-demo.js'), false)->assertSee('window.livewireScriptConfig', false)->assertDontSee(Vite::asset('resources/js/app.js'), false);
 });
 
 it('retains CSRF protection on Livewire update requests', function () {

@@ -14,6 +14,7 @@ it('keeps the shared navigation shell intact on every workspace route', function
     $task = Task::factory()->for($user)->create();
     Vite::useHotFile('/tmp/kampuskit-unused-hot-file');
     foreach (['dashboard' => route('dashboard'), 'tasks' => route('tasks.index'), 'create' => route('tasks.create'), 'edit' => route('tasks.edit', $task), 'schedules' => route('schedules.index'), 'notes' => route('notes.index'), 'academic' => route('academic.semesters.index'), 'notifications' => route('notifications.index')] as $name => $url) {
+        $user->forceFill(['role' => $name === 'create' ? User::ROLE_ADMIN : User::ROLE_USER])->save();
         $response = $this->actingAs($user)->get($url)->assertOk();
         if (getenv('KAMPUSKIT_SIDEBAR_FIXTURES')) {
             $html = str_replace('http://localhost:8000/', 'file://'.public_path().'/', $response->getContent());
@@ -26,8 +27,8 @@ it('keeps the shared navigation shell intact on every workspace route', function
         expect($xpath->query('//*[@x-ref="sidebarTrigger"]')->length)->toBe(1);
         expect($xpath->query('//script[@type="module"]')->length)->toBe(1);
         expect($xpath->query('//*[@x-ref="sidebarTrigger"]/ancestor::*[@*[name()="wire:id"]]')->length)->toBe(0);
-        $entry = $name === 'dashboard' ? 'resources/js/app.js' : 'resources/js/livewire-demo.js';
-        $response->assertSee(Vite::asset($entry), false);
+        $entry = 'resources/js/livewire-demo.js';
+        $response->assertSee(Vite::asset($entry), false)->assertDontSee(Vite::asset('resources/js/app.js'), false);
     }
 });
 

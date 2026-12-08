@@ -10,7 +10,7 @@ uses(RefreshDatabase::class);
 it('renders dashboard widgets and honest unavailable states without feature links', function () {
     $response = $this->actingAs(User::factory()->create())->get('/dashboard')->assertOk();
 
-    foreach (['Total Tugas', 'Tugas Selesai', 'Deadline Mendekat', 'Jadwal Hari Ini', 'Ringkasan tugas', 'Jadwal mendatang', 'Progres produktivitas', 'Aktivitas terbaru', 'Aksi cepat', 'Pintasan akademik', 'Belum tersedia', 'Segera Hadir'] as $text) {
+    foreach (['Total Tugas', 'Tugas Selesai', 'Deadline Mendekat', 'Jadwal Hari Ini', 'Tugas terdekat', 'Jadwal hari ini', 'Progres produktivitas', 'Aktivitas terbaru', 'Aksi cepat', 'Pintasan akademik', 'Belum tersedia', 'Buka jadwal'] as $text) {
         $response->assertSee($text);
     }
 
@@ -75,7 +75,7 @@ it('only renders working navigation destinations and a protected post logout for
     $xpath = new DOMXPath($dom);
 
     foreach ($xpath->query('//a[@href]') as $link) {
-        expect($link->getAttribute('href'))->toBeIn([route('dashboard'), route('tasks.index'), route('tasks.create'), route('schedules.index'), route('notifications.index'), route('notes.index'), route('academic.semesters.index'), '#main-content', ...array_map(fn ($module) => route($module[2]), array_values(Modules::ALL))]);
+        expect($link->getAttribute('href'))->toBeIn([route('reviews.index'), route('account.security.index'), route('dashboard'), route('tasks.index'), route('tasks.create'), route('schedules.index'), route('notifications.index'), route('notes.index'), route('notes.create'), route('schedules.create'), route('academic.semesters.index'), '#main-content', ...array_map(fn ($module) => route($module[2]), array_values(Modules::ALL))]);
     }
     $forms = $xpath->query('//form[@action]');
     expect($forms->length)->toBe(1);

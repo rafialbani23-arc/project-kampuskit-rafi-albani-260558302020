@@ -42,3 +42,17 @@ it('rejects executable image content and invalid prices', function () {
     Livewire::actingAs(User::factory()->create())->test(Marketplace::class)->set('form', marketForm())->set('photo', UploadedFile::fake()->createWithContent('evil.svg', '<svg onload="alert(1)"></svg>'))->call('save')->assertHasErrors('photo');
     expect(MarketListing::count())->toBe(0);
 });
+
+it('accepts and filters prices above the former one hundred million cap', function () {
+    $u = User::factory()->create();
+    $form = array_replace(marketForm(), ['title' => 'Barang bernilai tinggi', 'price' => 2500000000]);
+    Livewire::actingAs($u)->test(Marketplace::class)->set('form', $form)->call('save')->assertHasNoErrors();
+    $listing = MarketListing::sole();
+    expect($listing->price)->toBe(2500000000);
+    Livewire::test(Marketplace::class)->call('edit', $listing->id)->set('form.price', 5000000000)->call('save')->assertHasNoErrors();
+    expect($listing->fresh()->price)->toBe(5000000000);
+    Livewire::test(Marketplace::class)->set('maxPrice', '6000000000')->assertHasNoErrors()->assertSee('Barang bernilai tinggi');
+    Livewire::test(Marketplace::class)->set('maxPrice', '4000000000')->assertHasNoErrors()->assertDontSee('Barang bernilai tinggi');
+    Livewire::test(Marketplace::class)->set('form', array_replace($form, ['price' => -1]))->call('save')->assertHasErrors(['form.price']);
+    Livewire::test(Marketplace::class)->set('form', array_replace($form, ['price' => '12.5']))->call('save')->assertHasErrors(['form.price']);
+});

@@ -14,6 +14,6 @@ class MarketImageController extends Controller
         $listing = MarketListing::findOrFail($listing);
         abort_unless($listing->image_path && Storage::disk('local')->exists($listing->image_path), 404);
 
-        return Storage::disk('local')->response($listing->image_path, null, ['Content-Security-Policy' => "default-src 'none'", 'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, max-age=300']);
+        return Storage::disk('local')->response($listing->image_path, null, ['Content-Security-Policy' => "default-src 'none'", 'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
     }
 }

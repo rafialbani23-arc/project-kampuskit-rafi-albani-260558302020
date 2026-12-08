@@ -2,6 +2,9 @@
 
 namespace App\Livewire\Campus;
 
+use App\Models\CampusEvent;
+use App\Models\EmergencyContact;
+use App\Models\Opportunity;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -17,7 +20,15 @@ abstract class CampusComponent extends Component
 
     protected function owned(string $class, int $id)
     {
-        $record = $class::where('user_id', auth()->id())->findOrFail($id);
+        $query = $class::query();
+        if (in_array($class, [Opportunity::class, CampusEvent::class], true)) {
+            Gate::authorize('access-admin');
+        } elseif ($class === EmergencyContact::class) {
+            $query->where(fn ($q) => $q->where('user_id', auth()->id())->orWhere('visibility', 'public'));
+        } else {
+            $query->where('user_id', auth()->id());
+        }
+        $record = $query->findOrFail($id);
         Gate::authorize('manage-campus-record', $record);
 
         return $record;

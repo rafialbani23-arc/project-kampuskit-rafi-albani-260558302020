@@ -20,7 +20,14 @@ function environment(saved = null, blocked = false) {
     };
     const listeners = new Map();
     const media = { matches: false, addEventListener: (_, cb) => listeners.set('media', cb), removeEventListener: () => listeners.delete('media') };
-    const window = { localStorage, matchMedia: () => media, addEventListener: (key, cb) => listeners.set(key, cb), removeEventListener: (key) => listeners.delete(key) };
+    const navigationValues = new Map();
+    const sessionStorage = {
+        getItem(key) { if (blocked) throw Error('Storage blocked'); return navigationValues.get(key) ?? null; },
+        setItem(key, value) { if (blocked) throw Error('Storage blocked'); navigationValues.set(key, value); },
+        removeItem(key) { if (blocked) throw Error('Storage blocked'); navigationValues.delete(key); },
+    };
+    const location = { origin: 'http://kampuskit.test', href: 'http://kampuskit.test/dashboard', pathname: '/dashboard', search: '' };
+    const window = { localStorage, sessionStorage, location, requestAnimationFrame: fn => { fn(); return 1; }, cancelAnimationFrame() {}, matchMedia: () => media, addEventListener: (key, cb) => listeners.set(key, cb), removeEventListener: (key) => listeners.delete(key) };
     globalThis.window = window;
     globalThis.document = document;
     const boot = () => vm.runInNewContext(themeScript, { localStorage, document });
@@ -28,7 +35,7 @@ function environment(saved = null, blocked = false) {
     const state = dashboard();
     state.$nextTick = (fn) => fn();
     state.$refs = { sidebarClose: { focus() {} }, sidebarTrigger: { focus() {} } };
-    return { state, classes, values, document, listeners, boot };
+    return { state, classes, values, document, listeners, boot, navigationValues, window };
 }
 
 test('defaults to light, toggles dark and restores saved theme before Alpine starts', () => {
@@ -88,13 +95,14 @@ test('synchronizes theme changes and resets to light when preference is removed'
     assert.equal(classes.has('dark'), false);
 });
 
-test('searches navigation labels and handles unmatched queries', () => {
+test('searches the menu index and handles unmatched queries without hiding navigation', () => {
     const { state } = environment();
-    state.query = '  JADWAL  ';
-    assert.equal(state.matches('Manajemen Tugas & Jadwal'), true);
-    assert.equal(state.matches('Dashboard'), false);
-    state.query = 'missing';
-    assert.equal(state.hasMatches(['Dashboard', 'Pengaturan']), false);
+    state.menuItems = [{ label: 'Jadwal kuliah', href: '/schedules', keywords: 'kelas' }, { label: 'Dashboard', href: '/dashboard' }];
+    state.updateMenuSearch('  JADWAL  ');
+    assert.deepEqual(state.searchResults.map(item => item.label), ['Jadwal kuliah']);
+    state.updateMenuSearch('missing');
+    assert.equal(state.searchResults.length, 0);
+    assert.equal(state.searchPopupVisible, true);
 });
 
 test('desktop collapse persists while mobile drawer remains independent', () => {
@@ -114,8 +122,9 @@ test('desktop collapse persists while mobile drawer remains independent', () => 
     state.closeSidebar();
     state.desktop = true;
     state.showSearchResults();
-    assert.equal(state.collapsed, false);
-    assert.equal(values.get('kampuskit-sidebar'), 'expanded');
+    assert.equal(state.collapsed, true);
+    assert.equal(values.get('kampuskit-sidebar'), 'collapsed');
+    assert.equal(state.sidebarOpen, false);
 });
 
 test('desktop collapse remains usable with blocked localStorage', () => {
@@ -164,4 +173,72 @@ test('server theme preference is used before paint when no valid local preferenc
     values.set('kampuskit-theme', 'light');
     boot();
     assert.equal(classes.has('dark'), false);
+});
+
+
+test('retains the mobile drawer and its scroll position after a sidebar link navigation', () => {
+    const { state, navigationValues, window } = environment();
+    let restoredFocus = false;
+    state.$refs.sidebarNavigation = { scrollTop: 560, querySelector: () => ({ focus: () => { restoredFocus = true; } }) };
+    state.openSidebar();
+    const link = { href: 'http://kampuskit.test/settings', target: '', hasAttribute: () => false };
+    state.rememberSidebarNavigation({ target: { closest: () => link }, button: 0 });
+    assert.equal(JSON.parse(navigationValues.get('kampuskit-sidebar-navigation')).open, true);
+    const arriving = dashboard();
+    arriving.$refs = state.$refs;
+    arriving.$nextTick = fn => fn();
+    window.location.pathname = '/settings';
+    arriving.restoreSidebarNavigation();
+    assert.equal(arriving.sidebarOpen, true);
+    assert.equal(arriving.$refs.sidebarNavigation.scrollTop, 560);
+    assert.equal(restoredFocus, true);
+    assert.equal(navigationValues.has('kampuskit-sidebar-navigation'), false);
+    arriving.closeSidebar(false);
+    assert.equal(arriving.sidebarOpen, false);
+});
+
+test('never reopens a drawer for an unrelated page stale state or modified click', () => {
+    const { state, navigationValues } = environment();
+    for (const saved of [
+        { destination: '/settings', savedAt: Date.now(), open: true },
+        { destination: '/dashboard', savedAt: Date.now() - 16000, open: true },
+        { destination: '/dashboard', savedAt: Date.now() + 16000, open: true },
+    ]) {
+        navigationValues.set('kampuskit-sidebar-navigation', JSON.stringify(saved));
+        state.restoreSidebarNavigation();
+        assert.equal(state.sidebarOpen, false);
+    }
+    const link = { href: 'http://kampuskit.test/settings', target: '', hasAttribute: () => false };
+    state.rememberSidebarNavigation({ target: { closest: () => link }, button: 0, ctrlKey: true });
+    assert.equal(navigationValues.has('kampuskit-sidebar-navigation'), false);
+    state.rememberSidebarNavigation({ target: { closest: () => ({...link, href: 'https://example.org'}) }, button: 0 });
+    assert.equal(navigationValues.has('kampuskit-sidebar-navigation'), false);
+});
+
+test('sidebar navigation retains desktop collapse without opening a mobile overlay', () => {
+    const { state, navigationValues } = environment();
+    state.desktop = true;
+    state.setSidebarCollapsed(true);
+    navigationValues.set('kampuskit-sidebar-navigation', JSON.stringify({ destination: '/dashboard', savedAt: Date.now(), open: true, scroll: 50 }));
+    state.restoreSidebarNavigation();
+    assert.equal(state.collapsed, true);
+    assert.equal(state.sidebarOpen, false);
+    assert.equal(navigationValues.size, 0);
+});
+
+test('restored drawer waits for the inert update before focusing the selected menu', () => {
+    const { state, navigationValues, window } = environment();
+    const queue = [];
+    let focusFrame;
+    window.requestAnimationFrame = callback => { focusFrame = callback; return 1; };
+    let focused = false;
+    state.$nextTick = callback => queue.push(callback);
+    state.$refs.sidebarNavigation = { scrollTop: 0, querySelector: () => ({ focus() { focused = true; } }) };
+    navigationValues.set('kampuskit-sidebar-navigation', JSON.stringify({ destination: '/dashboard', savedAt: Date.now(), open: true, scroll: 100 }));
+    state.restoreSidebarNavigation();
+    queue.shift()();
+    assert.equal(state.sidebarOpen, true);
+    assert.equal(focused, false);
+    focusFrame();
+    assert.equal(focused, true);
 });

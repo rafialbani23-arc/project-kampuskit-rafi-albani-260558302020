@@ -1,6 +1,6 @@
 @props(['mode', 'initial', 'semesters' => []])
 <section class="target-simulator-panel" x-data="targetSimulator(@js($initial))" aria-labelledby="{{ $mode }}-title">
-    <header><p class="workspace-eyebrow">{{ $mode === 'cumulative' ? 'THE BIGGER PICTURE' : 'ONE SEMESTER AT A TIME' }}</p><h2 id="{{ $mode }}-title">{{ $mode === 'cumulative' ? 'Target IPK kumulatif' : 'Target IP semester' }}</h2><p>{{ $mode === 'cumulative' ? 'Eksplorasi kebutuhan nilai pada SKS berikutnya.' : 'Gunakan mata kuliah yang belum dinilai sebagai ruang perencanaan.' }}</p></header>
+    <header><p class="workspace-eyebrow">{{ $mode === 'cumulative' ? 'TARGET IPK' : 'TARGET SEMESTER' }}</p><h2 id="{{ $mode }}-title">{{ $mode === 'cumulative' ? 'Target IPK kumulatif' : 'Target IP semester' }}</h2><p>{{ $mode === 'cumulative' ? 'Eksplorasi kebutuhan nilai pada SKS berikutnya.' : 'Gunakan mata kuliah yang belum dinilai sebagai ruang perencanaan.' }}</p></header>
     <form x-cloak @submit.prevent="runNow()" novalidate :aria-busy="busy">
         @if($mode === 'semester')
             <div class="notes-form-field"><label for="semester-selection">Pilih semester</label><select id="semester-selection" :value="semesterId" @change="selectSemester($event.target.value)" aria-describedby="semester-selection-hint"><option value="">Pilih semester milikmu</option>@foreach($semesters as $semester)<option value="{{ $semester['id'] }}">{{ $semester['label'] }}</option>@endforeach</select><p id="semester-selection-hint">SKS tersisa diambil dari mata kuliah yang belum dinilai.</p></div>

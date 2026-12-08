@@ -3,9 +3,23 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../../resources/css/app.css', import.meta.url), 'utf8');
-const tokens = (selector) => Object.fromEntries([...css.match(new RegExp(`${selector} \\{([\\s\\S]*?)\\}`))[1].matchAll(/(--ws-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]));
+const tokens = (selector) => Object.assign({}, ...[...css.matchAll(new RegExp(`${selector} \\{([\\s\\S]*?)\\}`, 'g'))].map((block) => Object.fromEntries([...block[1].matchAll(/(--ws-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]))));
 const light = tokens(':root');
 const dark = { ...light, ...tokens('\\.dark') };
+test('sticky topbar has an opaque themed panel above scrolling content', () => {
+    const declarations = Object.assign({}, ...[...css.matchAll(/\.workspace-topbar\s*\{([^}]+)\}/g)]
+        .map(([, block]) => Object.fromEntries([...block.matchAll(/([\w-]+):\s*([^;]+);/g)]
+            .map(([, property, value]) => [property, value.trim()]))));
+
+    assert.equal(declarations.position, 'sticky');
+    assert.equal(declarations.background, 'var(--ws-surface)');
+    assert.equal(declarations['border-radius'], '18px');
+    assert.equal(declarations['z-index'], '30');
+    for (const theme of [light, dark]) {
+        assert.match(color(theme, '--ws-surface'), /^#[\da-f]{6}$/i);
+    }
+});
+
 function color(theme, name) {
     const value = theme[name];
     return value.startsWith('var(') ? color(theme, value.slice(4, -1)) : value;
@@ -19,6 +33,12 @@ function contrast(fg, bg) {
     return (b + .05) / (a + .05);
 }
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
+    test(`${name} form control boundaries meet non-text contrast`, () => {
+        for (const surface of ['--ws-bg', '--ws-surface']) {
+            const ratio = contrast(rgb(color(theme, '--ws-control-border')), rgb(color(theme, surface)));
+            assert.ok(ratio >= 3, `control border on ${surface}: ${ratio.toFixed(2)}:1`);
+        }
+    });
     test(`${name} editorial text tokens meet WCAG AA against their surfaces`, () => {
         const pairs = [
             ['--ws-text', '--ws-bg'], ['--ws-text', '--ws-surface'],

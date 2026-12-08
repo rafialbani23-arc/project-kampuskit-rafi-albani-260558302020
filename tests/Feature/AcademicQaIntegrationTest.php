@@ -8,6 +8,7 @@ uses(RefreshDatabase::class);
 
 it('keeps login CRUD GPA progress and simulations consistent throughout an academic journey', function () {
     $user = User::factory()->create(['password' => 'secret-password']);
+    academicStaff($user);
     $foreign = User::factory()->create()->academicSemesters()->create(['name' => 'Semester asing', 'academic_year' => '2026/2027', 'semester_number' => 1]);
     $foreign->courses()->create(['course_name' => 'Kelas asing', 'credits' => 6, 'grade' => 'A']);
     $this->get(route('academic.semesters.index'))->assertRedirect(route('login'));
@@ -60,7 +61,7 @@ it('renders unique IDs resolvable aria references and labels across every academ
         route('academic.semesters.show', $semester), route('academic.semesters.courses.create', $semester),
         route('academic.semesters.courses.edit', [$semester, $course]), route('academic.simulator')];
     foreach ($urls as $url) {
-        $response = $this->actingAs($user)->get($url)->assertOk();
+        $response = $this->actingAs(academicStaff($user))->get($url)->assertOk();
         $dom = new DOMDocument;
         @$dom->loadHTML($response->getContent());
         $xpath = new DOMXPath($dom);

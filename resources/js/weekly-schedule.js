@@ -40,6 +40,10 @@ export function scheduleSummary(items, dayOfWeek) {
 }
 
 export function weeklySchedule(items, initialClock, options = {}) {
+    const normalizeFilters = (filters = {}) => ({
+        q: typeof filters.q === 'string' ? filters.q : '',
+        day: /^[1-7]$/.test(String(filters.day ?? '')) ? String(filters.day) : '',
+    });
     return {
         items: orderedSchedules(items),
         clock: initialClock,
@@ -62,8 +66,11 @@ export function weeklySchedule(items, initialClock, options = {}) {
         refreshClock(date = (options.now ?? (() => new Date()))()) {
             this.clock = jakartaClock(date);
         },
+        get activeFilters() {
+            return normalizeFilters(options.getFilters ? options.getFilters() : { q: this.search, day: this.day });
+        },
         get filteredSchedules() {
-            return filterSchedules(this.items, this.search, this.day);
+            return filterSchedules(this.items, this.activeFilters.q, this.activeFilters.day);
         },
         get todayClasses() {
             return this.items.filter((item) => item.day_of_week === this.clock.dayOfWeek);
@@ -96,8 +103,9 @@ export function weeklySchedule(items, initialClock, options = {}) {
             return [hours ? `${hours} jam` : '', remainder ? `${remainder} menit` : ''].filter(Boolean).join(' ') || '0 menit';
         },
         applyWorkspaceFilters(filters = {}) {
-            this.search = typeof filters.q === 'string' ? filters.q : '';
-            this.day = /^[1-7]$/.test(String(filters.day ?? '')) ? String(filters.day) : '';
+            const active = normalizeFilters(filters);
+            this.search = active.q;
+            this.day = active.day;
         },
         resetFilters() {
             this.search = ''; this.day = '';

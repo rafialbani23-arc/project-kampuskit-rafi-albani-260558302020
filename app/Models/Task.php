@@ -26,7 +26,7 @@ class Task extends Model
 
     protected function casts(): array
     {
-        return ['deadline' => 'date'];
+        return ['deadline' => 'date', 'is_official' => 'boolean'];
     }
 
     public function scopeOrderedByDeadline(Builder $query): Builder

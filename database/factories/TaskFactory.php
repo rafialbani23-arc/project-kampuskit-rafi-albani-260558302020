@@ -18,6 +18,8 @@ class TaskFactory extends Factory
             'deadline' => fake()->optional()->date(),
             'priority' => 'medium',
             'status' => 'todo',
+            'is_official' => 0,
+            'assigned_by' => null,
         ];
     }
 }

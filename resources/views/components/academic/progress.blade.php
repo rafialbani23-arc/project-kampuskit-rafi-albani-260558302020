@@ -1,7 +1,7 @@
 @props(['progress'])
 @php($chart = app(\App\Support\AcademicProgressChart::class)->layout($progress['points']))
 <section wire:key="academic-progress-{{ hash('sha256', json_encode($progress['points'])) }}" class="academic-progress" aria-labelledby="academic-progress-title" x-data="academicProgress(@js($progress['points']))" @mouseleave="leave()">
-    <header class="academic-section-heading"><div><p class="workspace-eyebrow">THE LEARNING CURVE</p><h2 id="academic-progress-title">Perkembangan Akademik</h2><p class="progress-description">IP semester dan IPK kumulatif, sesuai urutan tahun akademik dan nomor semester.</p></div></header>
+    <header class="academic-section-heading"><div><p class="workspace-eyebrow">PERKEMBANGAN NILAI</p><h2 id="academic-progress-title">Perkembangan Akademik</h2><p class="progress-description">IP semester dan IPK kumulatif, sesuai urutan tahun akademik dan nomor semester.</p></div></header>
     <ul class="progress-legend" aria-label="Legenda grafik"><li><span class="progress-legend-semester" aria-hidden="true"></span>IP Semester · garis penuh</li><li><span class="progress-legend-cumulative" aria-hidden="true"></span>IPK Kumulatif · garis putus-putus</li></ul>
     @if($progress['has_grades'])
         <p id="progress-chart-help" class="progress-help">Arahkan kursor atau gunakan Tab untuk melihat detail. Panah kiri/kanan berpindah semester; Escape menutup detail. Geser area grafik pada layar kecil.</p>
@@ -27,7 +27,7 @@
         </div>
         <div class="progress-tooltip" x-cloak x-show="selected" role="status" aria-live="polite" aria-atomic="true"><strong x-text="selected?.name"></strong><span x-text="selected?.academic_year"></span><p>IP Semester: <b x-text="selected?.semester_gpa ?? 'Belum tersedia'"></b> · IPK Kumulatif: <b x-text="selected?.cumulative_gpa ?? 'Belum tersedia'"></b></p><p><span x-text="selected?.graded_credits"></span> SKS dinilai dari <span x-text="selected?.total_credits"></span> total SKS semester</p></div>
     @else
-        <div class="progress-empty"><x-icon name="activity" size="28" /><h3>{{ count($progress['points']) ? 'Perjalananmu menunggu nilai pertama.' : 'Belum ada perjalanan akademik yang dicatat.' }}</h3><p>{{ count($progress['points']) ? 'Semester tanpa mata kuliah atau nilai belum menghasilkan titik grafik. Tambahkan nilai ketika sudah tersedia.' : 'Tambahkan semester dan mata kuliah untuk mulai melihat perkembangan akademik.' }}</p></div>
+        <div class="progress-empty"><x-icon name="activity" size="28" /><h3>{{ count($progress['points']) ? 'Belum ada nilai untuk ditampilkan.' : 'Belum ada data akademik.' }}</h3><p>{{ count($progress['points']) ? 'Semester tanpa mata kuliah atau nilai belum menghasilkan titik grafik. Tambahkan nilai ketika sudah tersedia.' : 'Tambahkan semester dan mata kuliah untuk mulai melihat perkembangan akademik.' }}</p></div>
     @endif
     <div class="progress-trend" aria-label="Ringkasan tren IP semester"><h3>Tren IP semester</h3><p>{{ $progress['trend']['message'] }}</p>
         @if($progress['trend']['latest'])<dl><div><dt>IP terbaru yang dinilai</dt><dd>{{ $progress['trend']['latest']['semester_gpa'] }} <span>{{ $progress['trend']['latest']['name'] }}</span></dd></div>@if($progress['trend']['previous'])<div><dt>IP sebelumnya yang dinilai</dt><dd>{{ $progress['trend']['previous']['semester_gpa'] }} <span>{{ $progress['trend']['previous']['name'] }}</span></dd></div><div><dt>Selisih IP semester</dt><dd>{{ $progress['trend']['difference'] }}</dd></div>@endif</dl>@endif

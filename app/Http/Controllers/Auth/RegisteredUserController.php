@@ -24,6 +24,7 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
         Auth::login($user);
         $request->session()->regenerate();
+        $request->session()->put('security.account_stamp', hash('sha256', $user->password.'|'.$user->email.'|'.$user->role));
 
         return to_route('dashboard');
     }
