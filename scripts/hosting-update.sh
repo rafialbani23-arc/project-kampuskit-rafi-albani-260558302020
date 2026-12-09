@@ -23,7 +23,8 @@ revision=$(git --git-dir="$STATE_DIR/repository" rev-parse refs/heads/hosting)
 work=$(mktemp -d "$STATE_DIR/update.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 git --git-dir="$STATE_DIR/repository" archive "$revision" | tar -x -C "$work"
-[[ -f "$work/public/build/manifest.json" && -f "$work/composer.lock" ]] || exit 1
+[[ -f "$work/public/build/manifest.json" && -f "$work/composer.lock" && -f "$work/scripts/sync-hosting.php" ]] || { echo 'Deployment snapshot is not ready yet. Please retry after GitHub Actions completes.' >&2; exit 1; }
+"$PHP_BIN" -l "$work/scripts/sync-hosting.php" >/dev/null
 cd "$APP_DIR"
 backup="$STATE_DIR/backup-$(date +%Y%m%d-%H%M%S)"
 mkdir "$backup"
