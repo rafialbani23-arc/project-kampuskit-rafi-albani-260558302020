@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('../../resources/css/app.css', import.meta.url), 'utf8');
+function readStylesheet(url) {
+    return readFileSync(url, 'utf8').replace(/@import ['"](\.[^'"]+\.css)['"];?/g,
+        (_, path) => readStylesheet(new URL(path, url)));
+}
+const css = readStylesheet(new URL('../../resources/css/app.css', import.meta.url));
 const tokens = (selector) => Object.assign({}, ...[...css.matchAll(new RegExp(`${selector} \\{([\\s\\S]*?)\\}`, 'g'))].map((block) => Object.fromEntries([...block[1].matchAll(/(--ws-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]))));
 const light = tokens(':root');
 const dark = { ...light, ...tokens('\\.dark') };
