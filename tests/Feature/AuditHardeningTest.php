@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
 
@@ -31,6 +32,11 @@ test('https responses receive security headers without breaking alpine', functio
 
 test('plain http does not enable hsts', function () {
     $this->get('http://localhost/')->assertHeaderMissing('Strict-Transport-Security');
+});
+
+test('framework and controller technology headers are removed', function () {
+    Route::get('/audit-header-check', fn () => response('ok')->header('X-Powered-By', 'PHP/test'));
+    $this->get('/audit-header-check')->assertOk()->assertHeaderMissing('X-Powered-By');
 });
 
 test('validation summary works when callers omit subject and escapes errors', function () {

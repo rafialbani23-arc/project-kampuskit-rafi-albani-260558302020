@@ -26,6 +26,7 @@
 
 # Fingerprinted Vite files change URL when their contents change.
 <IfModule mod_headers.c>
+    Header always unset X-Powered-By
     <FilesMatch "-[A-Za-z0-9_-]{8,}\.(css|js|woff|woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
