@@ -287,3 +287,14 @@ it('retains csrf protection for administration mutations', function () {
     }
     expect($course->fresh())->not->toBeNull();
 });
+
+it('shows student semesters in academic chronological order regardless of insertion order', function () {
+    $student = User::factory()->create();
+    $laterYear = $student->academicSemesters()->create(['name' => 'Tahun berikutnya', 'academic_year' => '2027/2028', 'semester_number' => 1]);
+    $second = $student->academicSemesters()->create(['name' => 'Semester lanjutan', 'academic_year' => '2026/2027', 'semester_number' => 2]);
+    $first = $student->academicSemesters()->create(['name' => 'Semester awal', 'academic_year' => '2026/2027', 'semester_number' => 1]);
+    $this->actingAs(campusOfficer())->get(route('admin.students.show', $student))
+        ->assertOk()
+        ->assertViewHas('semesters', fn ($semesters) => $semesters->pluck('id')->all() === [$first->id, $second->id, $laterYear->id])
+        ->assertSeeInOrder(['Semester awal', 'Semester lanjutan', 'Tahun berikutnya']);
+});

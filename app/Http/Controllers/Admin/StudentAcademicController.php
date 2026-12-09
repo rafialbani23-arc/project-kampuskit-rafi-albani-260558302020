@@ -26,6 +26,7 @@ class StudentAcademicController extends Controller
     {
         abort_unless($student->role === User::ROLE_USER, 404);
         $summary = $calculator->forUser($student);
+        // Rekap mengikuti perjalanan akademik: tahun awal ke akhir, lalu nomor semester.
         $semesters = $calculator->withSemesterStatistics($student->academicSemesters()->getQuery())->orderBy('academic_year')->orderBy('semester_number')->orderBy('academic_semesters.id')->paginate(20);
         $semesters->through(function ($semester) use ($calculator) {
             $semester->gpa_summary = $calculator->summarize($semester);
