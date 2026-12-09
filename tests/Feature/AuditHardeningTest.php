@@ -45,3 +45,12 @@ test('validation summary works when callers omit subject and escapes errors', fu
     $html = Blade::render('<x-editor.errors />');
     expect($html)->toContain('Data belum disimpan', '&lt;script&gt;')->not->toContain('<script>');
 });
+
+test('two factor challenge and recovery endpoints reject unauthenticated requests', function (string $method, string $path) {
+    $this->{$method}($path)->assertRedirect(route('login'));
+    $this->assertGuest();
+})->with([
+    ['get', '/two-factor-challenge'],
+    ['post', '/two-factor-challenge'],
+    ['post', '/account/security/recovery-codes'],
+]);
