@@ -6,7 +6,7 @@ APP_DIR="${KAMPUSKIT_APP_DIR:-/home/aleezaam/domains/aleezaa.my.id/kampuskit-app
 STATE_DIR="${KAMPUSKIT_STATE_DIR:-/home/aleezaam/.kampuskit-deploy}"
 REPO='https://github.com/rafialbani23-arc/project-kampuskit-rafi-albani-260558302020.git'
 PHP_BIN="${KAMPUSKIT_PHP:-php}"
-for tool in git flock rsync tar composer "$PHP_BIN"; do
+for tool in git flock tar composer "$PHP_BIN"; do
     command -v "$tool" >/dev/null || { echo "Missing required command: $tool" >&2; exit 1; }
 done
 mkdir -p "$STATE_DIR"
@@ -43,13 +43,7 @@ if (!$source->backup($destination)) throw new RuntimeException('Database backup 
 $destination->close();
 $source->close();
 PHP
-for directory in app config routes resources; do
-    rsync -a --delete "$work/$directory/" "$APP_DIR/$directory/"
-done
-rsync -a --exclude=cache "$work/bootstrap/" "$APP_DIR/bootstrap/"
-rsync -a --exclude=storage --exclude=hot "$work/public/" "$APP_DIR/public/"
-rsync -a "$work/database/migrations/" "$APP_DIR/database/migrations/"
-cp "$work/composer.json" "$work/composer.lock" "$work/artisan" "$APP_DIR/"
+"$PHP_BIN" "$work/scripts/sync-hosting.php" "$work" "$APP_DIR"
 composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 "$PHP_BIN" artisan migrate --force
 "$PHP_BIN" artisan view:clear

@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 state=/home/aleezaam/.kampuskit-deploy
-for tool in curl git rsync flock crontab composer php; do
+for tool in curl git flock crontab composer php; do
     command -v "$tool" >/dev/null || { echo "Perintah belum tersedia: $tool" >&2; exit 1; }
 done
 mkdir -p "$state"
