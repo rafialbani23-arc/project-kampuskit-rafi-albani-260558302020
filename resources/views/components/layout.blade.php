@@ -5,6 +5,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="KampusKit membantu mahasiswa mengatur tugas, jadwal kuliah, catatan, target nilai, dan kegiatan kampus dalam satu ruang yang mudah digunakan.">
+    <meta property="og:title" content="{{ $title }} · KampusKit">
+    <meta property="og:description" content="Satu ruang untuk tugas, jadwal, catatan, dan kehidupan kampus.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ url('/social-preview.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <title>{{ $title }} · KampusKit</title>
     @if($dashboard || $editorial)
         <script>

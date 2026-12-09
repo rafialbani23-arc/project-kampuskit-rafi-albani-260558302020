@@ -1,0 +1,54 @@
+name: Prepare HostData update
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hostdata-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test --compact
+      - name: Publish deployment snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$RUNNER_TEMP/kampuskit-release"
+          mkdir -p "$release"
+          git archive HEAD | tar -x -C "$release"
+          mkdir -p "$release/public/build"
+          cp -R public/build/. "$release/public/build/"
+          printf '%s\n' "$GITHUB_SHA" > "$release/.release-source"
+          cd "$release"
+          git init -b hosting
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git add -f public/build .release-source
+          git commit -m "Deploy $GITHUB_SHA"
+          # The hosting branch is generated; main retains the full source history.
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push --force "https://github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/hosting

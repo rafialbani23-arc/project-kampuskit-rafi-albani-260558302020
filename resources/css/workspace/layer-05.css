@@ -1,0 +1,320 @@
+
+/* Three complementary type roles; all fonts are already bundled locally. */
+:root { --ws-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; }
+.workspace :is(.workspace-page-heading,.notes-page-heading,.kanban-page-heading,.weekly-page-heading,.editor-heading,.academic-heading,.dashboard-editorial-header,.notification-page-heading) h1,
+.notes-editor-heading h1,.auth-form-panel h1,.public-intro h1 {
+    font-family: var(--ws-display); font-weight: 600; letter-spacing: -.035em;
+}
+.auth-editorial h2 { font-family: var(--ws-display); font-weight: 500; letter-spacing: -.035em; }
+.auth-editorial h2 em,.public-intro h1 em { font-family: var(--ws-heading); font-style: italic; font-weight: 400; }
+.workspace :is(.card-heading,.notes-card,.academic-semester-card) h2 {
+    font-family: var(--ws-heading); font-weight: 400; letter-spacing: -.025em; font-size: 23px; line-height: 1.35;
+}
+.workspace .academic-progress h2,.campus-workspace .campus-panel h2,
+.sidebar-link,.workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button),.auth-submit {
+    font-family: var(--ws-display);
+}
+.dashboard-stats-grid .workspace-stat .stat-value { font-family: var(--ws-display); font-weight: 500; font-variant-numeric: tabular-nums; }
+.workspace-table .numeric,.academic-metric-value { font-variant-numeric: tabular-nums; }
+@media(max-width:767px) {
+    .workspace :is(.card-heading,.notes-card,.academic-semester-card) h2 { font-size: 21px; }
+}
+
+/* Contemporary campus typography: expressive headings, quiet reading text. */
+.brand-wordmark,.auth-brand-name,.public-wordmark { font-family: var(--ws-display); font-weight: 600; }
+.auth-editorial h2 em,.public-intro h1 em,.brand-wordmark em { font-style: normal; }
+.workspace :is(.card-heading,.notes-card,.academic-semester-card) h2 { font-weight: 500; letter-spacing: -.025em; }
+
+/* Neutral workspace palette shared by all modules. */
+:root {
+    --ws-bg: #F1F2F4; --ws-surface: #FFFFFF; --ws-sidebar: #E7E9ED;
+    --ws-text: #181B22; --ws-readable: #555B66; --ws-secondary: #555B66;
+    --ws-burgundy: #2457C5; --ws-accent: #2457C5; --ws-accent-ink: #214DB0; --ws-accent-hover: #183B8C;
+    --ws-soft: #EAF0FC; --ws-nav-hover: #DDE8FC; --ws-border: #D6D9DF;
+    --ws-forest: #214DB0; --ws-forest-surface: #EAF1FF; --ws-gold-surface: #E6EEFC;
+    --ws-burgundy-surface: #214DB0; --ws-on-burgundy: #FFFFFF; --ws-muted-burgundy: #FFFFFF; --ws-burgundy-border: #214DB0;
+    --ws-progress-bg: #1A1D24; --ws-progress-text: #F6F7F9; --ws-progress-muted: #D1D5DE; --ws-progress-border: #606775;
+    --ws-gold: #BDD7FF; --ws-control-border: #818894;
+}
+.dark {
+    --ws-bg: #101217; --ws-surface: #1B1E25; --ws-sidebar: #15181E;
+    --ws-text: #F2F4F8; --ws-readable: #B8C0CE; --ws-secondary: #B8C0CE;
+    --ws-burgundy: #ABC8FF; --ws-accent: #ABC8FF; --ws-accent-ink: #ABC8FF; --ws-accent-hover: #D1E1FF;
+    --ws-soft: #202E49; --ws-nav-hover: #253756; --ws-border: #353B47;
+    --ws-forest: #ABC8FF; --ws-forest-surface: #243856; --ws-gold-surface: #263A59;
+    --ws-burgundy-surface: #233860; --ws-on-burgundy: #F2F6FF; --ws-muted-burgundy: #D2E1FF; --ws-burgundy-border: #526E9E;
+    --ws-progress-bg: #171A21; --ws-progress-text: #F2F4F8; --ws-progress-muted: #D1D5DE; --ws-progress-border: #606775;
+    --ws-gold: #BDD7FF; --ws-control-border: #8993A3;
+}
+/* Simple workspace: quiet navigation, restrained accents, readable content. */
+.workspace-topbar { border-top: 0; background: var(--ws-surface); }
+.workspace-brand em,.brand-wordmark em { font-style: normal; }
+.sidebar-link { border-radius: 8px; }
+.sidebar-link.is-active { box-shadow: none; font-weight: 600; }
+.workspace-eyebrow,.sidebar-section-label,.auth-eyebrow { font-weight: 500; letter-spacing: .07em; }
+.dashboard-stats-grid { border-radius: 12px; border: 1px solid var(--ws-border); }
+.dashboard-stats-grid .stat-value { font-style: normal; }
+.workspace :is(.dashboard-card,.campus-panel,.editor-card,.notes-editor,.academic-form,.task-detail-card,.notes-card,.academic-semester-card,.kanban-task-card,.weekly-class-card) { border-radius: 10px; box-shadow: none; }
+.workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button,.academic-secondary-button,.rating-save),.auth-submit { border-radius: 8px; font-weight: 500; }
+.workspace :is(.editor-field,.notes-form-field) :is(input,select,textarea),.auth-input { border-radius: 8px; }
+.auth-stage { border-radius: 16px; }
+.auth-editorial { border-top: 0; }
+.auth-editorial h2,.public-intro h1 { font-style: normal; }
+.auth-editorial h2 em { font-family: var(--ws-display); font-style: normal; font-weight: 500; color: var(--ws-progress-text); }
+.public-intro h1 em { font-family: var(--ws-display); font-style: normal; font-weight: 600; }
+.workspace :is(.card-heading,.notes-card,.academic-semester-card) h2 { font-size: 19px; line-height: 1.45; }
+.workspace-main { padding-bottom: 40px; }
+.sidebar-group + .sidebar-group { margin-top: 20px; }
+.sidebar-section-label { color: var(--ws-readable); }
+.workspace-search { border-radius: 8px; }
+@media(max-width:767px) { .auth-form-panel { padding: 28px 22px; } }
+
+/* Blue identity across shared light/dark surfaces. */
+:root { --ws-progress-bg: #173462; --ws-progress-text: #F5F8FF; --ws-progress-muted: #D0DDF2; --ws-progress-border: #657FA6; }
+.dark { --ws-progress-bg: #172B4B; --ws-progress-text: #F5F8FF; --ws-progress-muted: #D0DDF2; --ws-progress-border: #657FA6; }
+
+
+/* Blue daydream: playful academic illustrations and soft functional surfaces. */
+:root {
+    --ws-bg: #F4F7FF; --ws-sidebar: #ECF2FF; --ws-border: #DDE5F3;
+    --ws-blue-wash: #E8F0FF; --ws-blue-line: #CDDCF7;
+    --sky-cloud: #FFFFFF; --sky-cloud-small: #C6DAFF; --sky-book: #4169CD;
+    --sky-label: #F1F6FF; --sky-sun: #F8DCA2; --sky-line: #B1C9EF;
+}
+.dark {
+    --ws-bg: #121B2B; --ws-sidebar: #182339; --ws-border: #32435E;
+    --ws-blue-wash: #203451; --ws-blue-line: #3B567D;
+    --sky-cloud: #425C7F; --sky-cloud-small: #314A6C; --sky-book: #92B6FF;
+    --sky-label: #172C4D; --sky-sun: #E7C88C; --sky-line: #526F97;
+}
+.workspace-sky { pointer-events: none; user-select: none; min-width: 0; }
+.workspace-sky svg { width: 100%; height: auto; display: block; }
+.sky-sun,.sky-star { fill: var(--sky-sun); }
+.sky-orbit { stroke: var(--sky-line); stroke-dasharray: 3 7; }
+.sky-line { stroke: var(--sky-line); stroke-width: 2; stroke-linecap: round; }
+.sky-cloud { fill: var(--sky-cloud); }
+.sky-cloud-small { fill: var(--sky-cloud-small); }
+.sky-book { fill: var(--sky-book); }
+.sky-book-spine { stroke: var(--sky-label); stroke-opacity: .45; stroke-width: 2; }
+.sky-book-label { fill: var(--sky-label); }
+.sky-check { stroke: var(--sky-book); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dashboard-editorial-header { padding: 24px 28px; border: 1px solid var(--ws-blue-line); border-radius: 24px; background: var(--ws-blue-wash); }
+.editorial-hero-content { display: flex; align-items: center; gap: 24px; padding-top: 0; }
+.editorial-hero-copy { flex: 1; min-width: 0; }
+.workspace-sky--dashboard { flex: 0 1 280px; }
+.dashboard-stats-grid { border-radius: 18px; }
+.workspace :is(.dashboard-card,.campus-panel,.editor-card,.notes-editor,.academic-form,.task-detail-card,.notes-card,.academic-semester-card,.weekly-today-panel) { border-radius: 18px; }
+.sidebar-link { border-radius: 12px; }
+.workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button,.academic-secondary-button,.rating-save),.auth-submit { border-radius: 12px; }
+.auth-stage { border-radius: 26px; }
+.auth-editorial { background: var(--ws-blue-wash); color: var(--ws-text); padding: 36px 44px; gap: 20px; }
+.auth-editorial .auth-eyebrow,.auth-editorial-copy > p,.auth-editorial-footer { color: var(--ws-readable); }
+.auth-editorial h2 em { color: var(--ws-accent-ink); }
+.auth-editorial h2 { font-size: clamp(30px,3vw,40px); }
+.workspace-sky--auth { width: 100%; max-width: 360px; align-self: center; }
+.auth-editorial-footer { max-width: 36ch; }
+.public-index { border-radius: 20px; padding: 8px 24px; background: var(--ws-blue-wash); border: 1px solid var(--ws-blue-line); }
+.workspace-topbar { background: var(--ws-surface); }
+@media(max-width:767px) {
+    .dashboard-editorial-header { padding: 20px; border-radius: 20px; }
+    .editorial-hero-content { flex-direction: column; align-items: stretch; gap: 4px; }
+    .workspace-sky--dashboard { flex: none; width: 210px; align-self: end; margin-top: -4px; }
+}
+
+/* Campus Blue / new composition: floating navigation and a bold bento workspace. */
+:root { --ws-bg: #EDF2FC; --ws-sidebar: #FFFFFF; --ws-surface: #FFFFFF; --ws-blue-wash: #E3ECFF; }
+.dark { --ws-bg: #101A2D; --ws-sidebar: #19263D; --ws-surface: #1C2B44; --ws-blue-wash: #243B61; }
+.workspace-main { max-width: 1540px; margin-inline: auto; }
+.sidebar-brand-row { min-height: 88px; }
+.brand-wordmark { font-size: 28px; letter-spacing: -1.2px; }
+.brand-caption { letter-spacing: .08em; }
+.sidebar-links { gap: 6px; }
+.sidebar-link { padding: 11px 13px; font-size: 13px; border-radius: 12px; }
+.sidebar-link.is-active,.sidebar-link.is-active:hover { background: #2457C5; color: #FFFFFF; box-shadow: 0 4px 10px rgb(36 87 197 / .12); }
+.sidebar-section-label { font-size: 9px; letter-spacing: .1em; }
+.workspace-topbar {
+    top: var(--ws-shell-inset, 8px);
+    margin: var(--ws-shell-inset, 8px) 12px 0;
+    background: var(--ws-surface);
+    border: 1px solid var(--ws-border);
+    border-radius: 18px;
+}
+.workspace-search { background: var(--ws-surface); border: 1px solid var(--ws-border); border-radius: 12px; }
+.workspace-icon-button { border-radius: 12px; }
+.dashboard-editorial-header { background: #2457C5; color: #FFFFFF; border: 0; border-radius: 26px; padding: 26px 30px; }
+.dashboard-editorial-header :is(.workspace-eyebrow,.editorial-date,.editorial-greeting,.editorial-subtitle) { color: #E4EDFF; }
+.workspace .dashboard-editorial-header h1 { color: #FFFFFF; font-size: clamp(32px,3.7vw,48px); line-height: 1.12; max-width: 11ch; letter-spacing: -.045em; margin-top: 14px; }
+.editorial-hero-content { gap: 28px; }
+.editorial-hero-copy { padding-block: 12px; }
+.editorial-subtitle { max-width: 38ch; line-height: 1.7; }
+.workspace-sky--dashboard { flex-basis: 340px; --sky-cloud: #F7FAFF; --sky-cloud-small: #A7C6FF; --sky-book: #DCE8FF; --sky-label: #2457C5; --sky-line: #6F9AE9; }
+.dashboard-stats-grid { background: transparent; border: 0; padding: 0; gap: 14px; }
+.dashboard-stats-grid .workspace-stat { background: var(--ws-surface); border: 1px solid var(--ws-border); border-radius: 18px; padding: 20px; }
+.dashboard-stats-grid .workspace-stat + .workspace-stat { border-left: 1px solid var(--ws-border); }
+.dashboard-stats-grid .workspace-stat:nth-child(2) { background: var(--ws-forest-surface); }
+.dashboard-stats-grid .workspace-stat:nth-child(3) { background: var(--ws-blue-wash); }
+.dashboard-stats-grid .workspace-stat .stat-value { font-size: 34px; margin-block: 14px 4px; }
+.dashboard-content-grid { gap: 22px; }
+.workspace .dashboard-card { border-radius: 22px; }
+.dashboard-secondary .dashboard-card { background: var(--ws-surface); border: 1px solid var(--ws-border); border-radius: 22px; }
+.dashboard-secondary .card-heading { padding: 22px 22px 12px; }
+.dashboard-secondary :is(.shortcut-list,.activity-empty) { padding-inline: 22px; }
+.workspace :is(.workspace-page-heading,.notes-page-heading,.weekly-page-heading,.academic-heading,.kanban-page-heading,.notification-page-heading) { padding: 24px; border: 1px solid var(--ws-border); border-radius: 20px; background: var(--ws-surface); }
+.workspace :is(.workspace-page-heading,.notes-page-heading,.weekly-page-heading,.academic-heading,.kanban-page-heading,.notification-page-heading) h1 { font-size: clamp(28px,3vw,38px); }
+.auth-page { max-width: 1160px; padding-top: 40px; }
+.auth-stage { border: 0; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); border-radius: 28px; box-shadow: 0 12px 40px rgb(20 46 100 / .06); }
+.auth-editorial { background: #2457C5; color: #FFFFFF; padding: 36px 40px; }
+.auth-editorial :is(.auth-eyebrow,.auth-editorial-footer),.auth-editorial-copy > p { color: #E4EDFF; }
+.auth-editorial h2 { font-size: clamp(34px,3.4vw,45px); line-height: 1.13; letter-spacing: -.04em; }
+.auth-editorial h2 em { color: #FFFFFF; }
+.workspace-sky--auth { max-width: 380px; --sky-cloud: #FFFFFF; --sky-cloud-small: #A7C6FF; --sky-book: #DCE8FF; --sky-label: #2457C5; --sky-line: #6F9AE9; }
+.auth-form-panel { padding: 40px; }
+.auth-input { min-height: 50px; border-radius: 12px; }
+.auth-submit { min-height: 50px; border-radius: 12px; }
+@media(min-width:1024px) {
+    .workspace { --ws-shell-inset: 16px; }
+    .workspace-sidebar { inset: var(--ws-shell-inset) auto var(--ws-shell-inset) var(--ws-shell-inset); height: calc(100dvh - 32px); border: 1px solid var(--ws-border); border-radius: 22px; }
+    .workspace-body { padding-left: calc(var(--ws-sidebar-width) + 24px); }
+    .workspace-main { padding-top: 16px; }
+}
+@media(max-width:900px) { .auth-stage { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:767px) {
+    .workspace-main { padding-inline: 16px; }
+    .dashboard-editorial-header { padding: 22px; border-radius: 22px; }
+    .workspace .dashboard-editorial-header h1 { max-width: 12ch; font-size: 35px; }
+    .editorial-hero-content { flex-direction: column; gap: 0; }
+    .workspace-sky--dashboard { flex-basis: auto; width: 230px; align-self: end; margin-top: -12px; }
+    .dashboard-stats-grid { gap: 10px; }
+    .dashboard-stats-grid .workspace-stat { padding: 16px; border-radius: 16px; }
+    .dashboard-stats-grid .workspace-stat .stat-value { font-size: 30px; }
+    .workspace :is(.workspace-page-heading,.notes-page-heading,.weekly-page-heading,.academic-heading,.kanban-page-heading,.notification-page-heading) { padding: 20px; }
+    .auth-page { padding-top: 24px; }
+    .auth-form-panel { padding: 30px 24px; }
+}
+
+/* Gentle motion: CSS only; no listener, hydration or data changes. */
+@keyframes kk-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes kk-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+@media(prefers-reduced-motion:no-preference) {
+    .dashboard-editorial-header,.workspace-page-heading,.notes-page-heading,.academic-heading,.weekly-page-heading,.kanban-page-heading,.notification-page-heading,.auth-stage { animation: kk-enter 420ms ease-out both; }
+    .dashboard-stats-grid .workspace-stat { animation: kk-enter 400ms ease-out both; }
+    .dashboard-stats-grid .workspace-stat:nth-child(2) { animation-delay: 50ms; }
+    .dashboard-stats-grid .workspace-stat:nth-child(3) { animation-delay: 100ms; }
+    .dashboard-stats-grid .workspace-stat:nth-child(4) { animation-delay: 150ms; }
+    .workspace-sky svg { animation: kk-float 7s ease-in-out infinite; transform-origin: center; }
+    .sidebar-link { transition: background-color 180ms ease,color 180ms ease,transform 180ms ease; }
+    .sidebar-link:hover { transform: translateX(2px); }
+    .workspace :is(.notes-card,.academic-semester-card,.workspace-stat) { transition: border-color 200ms ease,box-shadow 200ms ease; }
+    .workspace :is(.notes-card,.academic-semester-card,.workspace-stat):hover { border-color: var(--ws-accent-ink); box-shadow: 0 4px 14px rgb(36 87 197 / .06); }
+    .workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button),.auth-submit { transition: background-color 180ms ease,transform 180ms ease; }
+    .workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button):active,.auth-submit:active { transform: scale(.98); }
+}
+@media(prefers-reduced-motion:reduce) { .workspace-sky svg { animation: none; transform: none; } }
+
+/* Playful details, limited to decorative artwork and intentional interactions. */
+@keyframes kk-star-glint { 0%,75%,100% { opacity: .7; } 85% { opacity: 1; } }
+@keyframes kk-cloud-drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+@keyframes kk-sun-breathe { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
+@keyframes kk-card-arrive { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media(prefers-reduced-motion:no-preference) {
+    .workspace-sky .sky-star { animation: kk-star-glint 6s ease-in-out infinite; }
+    .workspace-sky .sky-star:nth-last-child(2) { animation-delay: 1.5s; }
+    .workspace-sky .sky-star:last-child { animation-delay: 3s; }
+    .workspace-sky .sky-cloud-small { animation: kk-cloud-drift 9s ease-in-out infinite; }
+    .workspace-sky .sky-sun { animation: kk-sun-breathe 6s ease-in-out infinite; }
+    .dashboard-content-grid > :is(.dashboard-primary,.dashboard-secondary) > .dashboard-card,
+    .notes-library-grid > .notes-card { animation: kk-card-arrive 460ms ease-out both; }
+    .dashboard-content-grid .dashboard-card:nth-child(2),.notes-library-grid > .notes-card:nth-child(2) { animation-delay: 70ms; }
+    .dashboard-content-grid .dashboard-card:nth-child(3),.notes-library-grid > .notes-card:nth-child(3) { animation-delay: 140ms; }
+    .workspace-shortcut { transition: background-color 200ms ease,border-color 200ms ease; }
+    .workspace-shortcut:hover { background: var(--ws-blue-wash); }
+    .workspace-shortcut svg { transition: transform 200ms ease; }
+    .workspace-shortcut:hover svg { transform: translateY(-2px); }
+    .workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button):hover,.auth-submit:hover { transform: translateY(-2px); }
+    .workspace :is(.notes-primary-button,.weekly-primary-button,.kanban-primary-button):active,.auth-submit:active { transform: translateY(0) scale(.98); }
+    .auth-input,.workspace :is(.editor-field,.notes-form-field) :is(input,textarea,select) { transition: border-color 180ms ease,box-shadow 180ms ease; }
+    .auth-input:focus,.workspace :is(.editor-field,.notes-form-field) :is(input,textarea,select):focus { box-shadow: 0 0 0 3px var(--ws-blue-wash); }
+}
+/* Pause decorative loops during reading, or when users interact with the panel. */
+.workspace-sky:hover svg,.workspace-sky:hover svg *,
+.auth-stage:focus-within .workspace-sky svg,.auth-stage:focus-within .workspace-sky svg * { animation-play-state: paused; }
+
+/* Useful hero actions and clearer card hierarchy. */
+.hero-quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.hero-quick-links a { display: inline-flex; gap: 7px; align-items: center; min-height: 42px; padding: 10px 13px; border: 1px solid #7098EC; border-radius: 12px; color: #FFFFFF; background: #204DAE; font: 500 12px/1.4 var(--ws-body); }
+.hero-quick-links a:first-child { color: #214DB0; background: #FFFFFF; border-color: #FFFFFF; }
+.hero-quick-links a:hover { background: #173B8C; border-color: #B7D0FF; }
+.hero-quick-links a:first-child:hover { background: #EAF1FF; }
+.workspace .hero-quick-links a:focus-visible { outline-color: #FFFFFF; }
+.dashboard-stats-grid .workspace-stat { position: relative; }
+.dashboard-stats-grid .workspace-stat .stat-heading { font-weight: 500; }
+.dashboard-stats-grid .workspace-stat .stat-heading svg { display: block; width: 17px; height: 17px; opacity: .8; }
+.dashboard-stats-grid .workspace-stat .stat-value { letter-spacing: -.055em; }
+.dashboard-primary .card-heading { border-bottom: 1px solid var(--ws-border); padding-bottom: 18px; margin-bottom: 4px; }
+.dashboard-primary .card-heading .workspace-eyebrow { color: var(--ws-accent-ink); }
+.notes-card,.academic-semester-card { border-top: 3px solid var(--ws-blue-line); }
+@media(prefers-reduced-motion:no-preference) {
+    .hero-quick-links a { transition: background-color 180ms ease,transform 180ms ease; }
+    .hero-quick-links a:hover { transform: translateY(-2px); }
+    .hero-quick-links a:active { transform: translateY(0); }
+    .dashboard-task-list li { transition: background-color 180ms ease; }
+    .dashboard-task-list li:hover { background: var(--ws-blue-wash); }
+}
+@media(max-width:767px) { .hero-quick-links a { padding-inline: 11px; min-height: 44px; } .workspace-sky--dashboard { margin-top: 8px; } }
+
+/* High-contrast, distinct quick-action colors on the blue hero. */
+.hero-quick-links { gap: 10px; margin-top: 24px; }
+.hero-quick-links a { min-height: 48px; padding: 12px 16px; font-size: 13px; font-weight: 600; border-width: 1px; box-shadow: 0 3px 0 rgb(10 34 91 / .2); }
+.hero-quick-links a svg { width: 19px; height: 19px; flex-shrink: 0; }
+.hero-quick-links a:first-child { background: #FFE298; color: #493209; border-color: #FFE298; }
+.hero-quick-links a:first-child:hover { background: #1D49AA; border-color: #1D49AA; }
+.hero-quick-links a:nth-child(2) { background: #B8F0DB; color: #124C3A; border-color: #B8F0DB; }
+.hero-quick-links a:nth-child(2):hover { background: #90E6C6; border-color: #90E6C6; }
+.hero-quick-links a:nth-child(3) { background: #E4D5FF; color: #44246F; border-color: #E4D5FF; }
+.hero-quick-links a:nth-child(3):hover { background: #D4BDFF; border-color: #D4BDFF; }
+@media(max-width:767px) { .hero-quick-links { gap: 10px; } .hero-quick-links a { min-height: 48px; flex: 1 1 130px; justify-content: center; padding: 12px; } }
+
+/* Quick actions match the academic summary blue. */
+.hero-quick-links a:nth-child(n) { background: #2457C5; color: #FFFFFF; border: 2px solid #FFFFFF; box-shadow: 0 3px 0 rgb(10 34 91 / .2); }
+.hero-quick-links a:nth-child(n):hover { background: #183F98; color: #FFFFFF; border-color: #FFFFFF; }
+
+/* Unified blue accents, including legacy semantic tone names. */
+:root {
+    --ws-forest: #214DB0; --ws-forest-surface: #EAF1FF;
+    --ws-gold: #BDD7FF; --ws-gold-surface: #E6EEFC;
+    --sky-sun: #BED9FF;
+}
+.dark {
+    --ws-forest: #ABC8FF; --ws-forest-surface: #243856;
+    --ws-gold: #BDD7FF; --ws-gold-surface: #263A59;
+    --sky-sun: #ABC8FF;
+}
+
+/* Task workspace alignment and legibility, including native Safari selects. */
+.workspace .kanban-page-heading { align-items: center; gap: 24px; padding: 24px 28px; }
+.workspace .kanban-page-heading h1 { font-size: clamp(28px,2.8vw,36px); margin: 8px 0 10px; }
+.kanban-page-heading > div > p:last-child { line-height: 1.7; max-width: 64ch; }
+.kanban-summary { border-radius: 16px; margin-bottom: 22px; }
+.kanban-summary > div { padding: 18px 20px; min-width: 0; }
+.kanban-summary span { font-size: 12px; line-height: 1.5; }
+.kanban-summary strong { font-family: var(--ws-display); font-size: 30px; font-weight: 500; line-height: 1.2; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.kanban-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; gap: 16px; background: var(--ws-surface); border: 1px solid var(--ws-border); padding: 20px; border-radius: 16px; }
+.kanban-filters .kanban-query { grid-column: 1/-1; }
+.kanban-filters label { font-size: 12px; line-height: 1.5; font-weight: 500; margin-bottom: 8px; }
+.kanban-filters :is(input,select),.kanban-task-status select { height: 44px; font-size: 13px; line-height: 1.5; border-radius: 8px; border-color: var(--ws-control-border); }
+.kanban-filters select,.kanban-task-status select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%237F91AE' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding: 10px 36px 10px 12px; }
+.kanban-reset { min-height: 44px; border: 1px solid var(--ws-border); border-radius: 8px; text-decoration: none; background: var(--ws-bg); padding: 10px 12px; font-size: 12px; }
+.kanban-reset:hover { background: var(--ws-blue-wash); }
+.kanban-result-count { margin: 14px 0; font-size: 12px; line-height: 1.6; }
+.kanban-guidance { padding: 0 0 20px; display: grid; gap: 5px; }
+.kanban-guidance .kanban-help { margin: 0; max-width: 100ch; font-size: 12px; line-height: 1.7; }
+.kanban-board { gap: 18px; }
+.kanban-column { border-radius: 14px; }
+.kanban-column-heading { padding: 18px; }
+.kanban-column-heading h2 { font-family: var(--ws-display); font-size: 20px; line-height: 1.4; font-weight: 500; }
+.kanban-column-heading > span { min-width: 28px; height: 28px; font-size: 12px; }
+.kanban-column-tasks { padding: 12px; gap: 14px; }
+.workspace .kanban-task-card { padding: 18px 16px 14px; border-radius: 12px; }
+.kanban-task-card h3 { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+.kanban-priority { font-size: 11px; line-height: 1.5; }
+.kanban-task-description { font-size: 13px; line-height: 1.7; margin-top: 8px; }

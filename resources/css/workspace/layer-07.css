@@ -1,0 +1,319 @@
+.workspace .schedule-panel .dashboard-class-highlight p { font-size: 13px; line-height: 1.7; }
+.workspace .schedule-panel .dashboard-class-state { font-size: 11px; padding: 5px 9px; border-radius: 6px; background: var(--ws-blue-wash); color: var(--ws-accent-ink); white-space: nowrap; }
+.workspace .admin-search > div > a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--ws-control-border); border-radius: 10px; background: var(--ws-surface); color: var(--ws-readable); text-decoration: none; }
+.workspace .admin-search > div > a:hover { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+@media(max-width:639px) {
+    .workspace .weekly-day { padding: 16px; }
+    .workspace .campus-workspace--hotline .campus-actions > a:first-child { flex-basis: 100%; overflow-wrap: anywhere; }
+    .workspace .schedule-panel .dashboard-class-highlight { margin-inline: 16px; }
+    .workspace .schedule-panel .dashboard-agenda-list { padding-inline: 16px; }
+}
+
+/* Keep record content inset even inside the campus shell's nested panels. */
+.workspace .campus-workspace--hotline .campus-grid > .campus-panel,
+.workspace .campus-workspace--budget .campus-grid > .campus-panel { padding: 24px; }
+.workspace .campus-workspace--hotline .campus-grid > .campus-panel > h2,
+.workspace .campus-workspace--budget .campus-grid > .campus-panel > h2 { margin: 0 0 20px; }
+.workspace .campus-workspace--hotline .campus-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.workspace .admin-audit-entry { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; padding: 22px; margin-top: 16px; border: 1px solid var(--ws-border); border-radius: 14px; background: var(--ws-surface); }
+.workspace .admin-audit-entry h2,.workspace .admin-audit-entry h3 { font-size: 17px; line-height: 1.5; margin: 0 0 10px; }
+.workspace .admin-audit-entry p { font-size: 13px; line-height: 1.8; color: var(--ws-readable); margin-top: 6px; overflow-wrap: anywhere; }
+.workspace .admin-audit-entry dl { margin: 0; gap: 14px; align-items: stretch; }
+.workspace .admin-audit-entry dl > div { min-width: 0; padding: 16px; border: 1px solid var(--ws-border); border-radius: 10px; background: var(--ws-bg); }
+.workspace .admin-audit-entry dt { font-size: 12px; font-weight: 500; color: var(--ws-accent-ink); margin-bottom: 10px; }
+.workspace .admin-audit-entry dd { margin: 0; gap: 8px; line-height: 1.7; }
+.workspace .admin-audit-entry .audit-empty-value { color: var(--ws-readable); }
+@media(max-width:639px) {
+    .workspace .campus-workspace--hotline .campus-grid > .campus-panel,
+    .workspace .campus-workspace--budget .campus-grid > .campus-panel { padding: 18px; }
+    .workspace .admin-audit-entry { padding: 16px; }
+}
+
+/* Today's schedule keeps its own inset spacing inside nested academic layouts. */
+.workspace .weekly-today-panel .weekly-today-heading { padding: 22px 24px; align-items: center; gap: 18px; }
+.workspace .weekly-today-panel .weekly-today-heading h2 { font-size: 24px; line-height: 1.4; margin-top: 6px; }
+.workspace .weekly-today-panel .weekly-live-date { font-size: 12px; line-height: 1.8; flex-shrink: 0; }
+.workspace .weekly-today-panel .weekly-next-area,
+.workspace .weekly-today-panel .weekly-today-agenda { padding: 24px; }
+.workspace .weekly-today-panel .weekly-next-area { align-self: start; }
+.workspace .weekly-today-panel .weekly-next-empty { padding: 20px; border: 1px solid var(--ws-blue-line); border-radius: 12px; background: var(--ws-blue-wash); }
+.workspace .weekly-today-panel .weekly-next-empty > svg { width: 22px; height: 22px; margin-bottom: 12px; color: var(--ws-accent-ink); }
+.workspace .weekly-today-panel .weekly-next-empty h3 { font-size: 19px; line-height: 1.5; font-weight: 500; }
+.workspace .weekly-today-panel .weekly-next-empty p { margin-top: 8px; font-size: 13px; line-height: 1.75; }
+.workspace .weekly-today-panel .weekly-next-class { padding: 20px; border-radius: 12px; }
+.workspace .weekly-today-panel .weekly-next-class h3 { font-size: 22px; }
+.workspace .weekly-today-panel .weekly-agenda-label { margin-bottom: 12px; font-size: 11px; line-height: 1.6; }
+.workspace .weekly-today-panel .weekly-today-agenda ul { margin: 0; padding: 0; list-style: none; }
+.workspace .weekly-today-panel .weekly-today-agenda li { grid-template-columns: 52px minmax(0,1fr) auto; align-items: center; gap: 14px; padding-block: 16px; }
+.workspace .weekly-today-panel .weekly-agenda-time { font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.workspace .weekly-today-panel .weekly-agenda-course a { font-size: 14px; line-height: 1.5; }
+.workspace .weekly-today-panel .weekly-agenda-course > span { font-size: 12px; margin-top: 5px; }
+.workspace .weekly-today-panel .weekly-class-state { padding: 5px 9px; border-radius: 7px; font-size: 11px; line-height: 1.5; white-space: nowrap; background: var(--ws-blue-wash); border: 1px solid var(--ws-blue-line); color: var(--ws-accent-ink); }
+@media(max-width:767px) {
+    .workspace .weekly-today-panel .weekly-today-heading { padding: 20px; align-items: start; flex-direction: column; gap: 12px; }
+    .workspace .weekly-today-panel .weekly-live-date { text-align: left; }
+    .workspace .weekly-today-panel .weekly-next-area,
+    .workspace .weekly-today-panel .weekly-today-agenda { padding: 20px; }
+    .workspace .weekly-today-panel .weekly-today-content { grid-template-columns: minmax(0,1fr); }
+    .workspace .weekly-today-panel .weekly-today-agenda { border-left: 0; border-top: 1px solid var(--ws-border); }
+    .workspace .weekly-today-panel .weekly-today-agenda li { grid-template-columns: 46px minmax(0,1fr); gap: 10px; }
+    .workspace .weekly-today-panel .weekly-class-state { grid-column: 2; justify-self: start; }
+}
+
+/* Academic charts retain a readable fixed drawing height instead of scaling vertically. */
+.workspace .academic-progress { padding: 24px; margin-block: 24px; }
+.workspace .academic-progress .academic-section-heading { margin-bottom: 16px; }
+.workspace .academic-progress h2 { font-size: 24px; line-height: 1.4; }
+.workspace .progress-description,.workspace .progress-help,.workspace .progress-footnote { font-size: 13px; line-height: 1.75; max-width: 90ch; }
+.workspace .progress-legend { gap: 12px 24px; margin-block: 16px; font-size: 12px; flex-wrap: wrap; }
+.workspace .progress-chart { height: 310px; width: 100%; min-width: var(--progress-width); margin-top: 12px; }
+.workspace .progress-chart-viewport { border: 1px solid var(--ws-border); border-radius: 12px; padding: 12px; background: var(--ws-surface); }
+.workspace .progress-trend { padding: 20px; margin-block: 20px; border: 1px solid var(--ws-border); border-radius: 12px; background: var(--ws-bg); }
+.workspace .progress-trend h3 { font-size: 18px; line-height: 1.5; }
+.workspace .progress-trend dl { gap: 16px; margin-top: 18px; }
+.workspace .progress-trend dl > div { padding: 14px; border: 1px solid var(--ws-border); border-radius: 10px; background: var(--ws-surface); }
+.workspace .progress-table-disclosure summary { padding: 14px 16px; border: 1px solid var(--ws-border); border-radius: 10px; background: var(--ws-blue-wash); font-size: 13px; cursor: pointer; }
+.workspace .progress-table-scroll { margin-top: 14px; border: 1px solid var(--ws-border); border-radius: 10px; }
+.workspace .progress-table-scroll caption { padding: 14px 16px; font-size: 12px; line-height: 1.7; }
+.workspace .notes-library-filters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: end; gap: 18px; }
+.workspace .notes-library-filters .notes-library-search { grid-column: 1/-1; }
+.workspace .notes-library-search > div { min-height: 44px; border-color: var(--ws-control-border); border-radius: 10px; }
+.workspace .notes-library-search > div:focus-within { outline: 2px solid var(--ws-accent-ink); outline-offset: 3px; }
+.workspace .notes-library-search > div input { border: 0; box-shadow: none; outline: none; padding: 0; border-radius: 0; background: transparent; }
+.workspace .notes-library-search svg { flex-shrink: 0; }
+.workspace .notes-library-filters > :is(button,a) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid var(--ws-control-border); border-radius: 10px; text-decoration: none; font-size: 13px; margin: 0; }
+.workspace .notes-library-filters > button { background: #2457C5; color: #FFFFFF; border-color: #2457C5; }
+.workspace .notes-library-filters > a { background: var(--ws-surface); color: var(--ws-readable); }
+.workspace .notes-library-filters > a:hover { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+@media(max-width:1100px) { .workspace .notes-library-filters { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:639px) {
+    .workspace .academic-progress { padding: 18px; }
+    .workspace .academic-progress h2 { font-size: 21px; }
+    .workspace .progress-trend { padding: 14px; }
+    .workspace .notes-library-filters { grid-template-columns: minmax(0,1fr); }
+    .workspace .notes-library-filters .notes-library-search { grid-column: auto; }
+}
+
+/* Dashboard task rows and semester summaries use compact, aligned spacing. */
+.workspace .dashboard-deadline-list { padding: 14px 20px 18px; }
+.workspace .dashboard-deadline-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 16px 12px; border-radius: 10px; }
+.workspace .dashboard-deadline-list li > div:first-child { display: grid; gap: 6px; min-width: 0; }
+.workspace .dashboard-deadline-list a { font-size: 14px; line-height: 1.6; }
+.workspace .dashboard-deadline-list li span { font-size: 12px; line-height: 1.6; }
+.workspace .dashboard-deadline-list li:hover { background: var(--ws-blue-wash); }
+.workspace .dashboard-deadline { min-width: 110px; padding-left: 14px; text-align: right; }
+.workspace .dashboard-deadline time { font-size: 13px; font-variant-numeric: tabular-nums; }
+.workspace .dashboard-deadline small { display: block; margin-top: 5px; font-size: 11px; }
+.workspace .task-feature .card-bottom-note { padding: 16px 24px; gap: 14px; font-size: 12px; }
+.workspace .academic-semester-card { padding: 22px; border: 1px solid var(--ws-border); border-top: 3px solid var(--ws-blue-line); border-radius: 16px; display: flex; flex-direction: column; }
+.workspace .academic-semester-card:hover { border-color: var(--ws-blue-line); border-top-color: var(--ws-accent-ink); transform: none; }
+.workspace .academic-semester-card .academic-card-top { font-size: 11px; line-height: 1.6; }
+.workspace .academic-semester-card h3 { font-size: 22px; line-height: 1.45; margin: 16px 0 8px; }
+.workspace .academic-semester-card .academic-year { font-size: 13px; line-height: 1.7; margin: 0; }
+.workspace .academic-semester-card dl { padding: 18px 0; gap: 12px; margin: 0; }
+.workspace .academic-semester-card dl > div { padding: 12px; background: var(--ws-bg); border: 1px solid var(--ws-border); border-radius: 10px; }
+.workspace .academic-semester-card dt { font-size: 12px; line-height: 1.5; margin-bottom: 8px; }
+.workspace .academic-semester-card dd { font-size: 24px; line-height: 1.3; margin: 0; font-variant-numeric: tabular-nums; }
+.workspace .academic-semester-card .academic-card-gpa { margin: 0 0 16px; padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.workspace .academic-semester-card .academic-card-gpa strong { font-size: 21px; line-height: 1.4; }
+.workspace .academic-semester-card footer { margin-top: auto; padding-top: 12px; }
+@media(max-width:639px) {
+    .workspace .dashboard-deadline-list { padding-inline: 12px; }
+    .workspace .dashboard-deadline-list li { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 14px 10px; }
+    .workspace .dashboard-deadline { text-align: left; min-width: 0; padding-left: 10px; justify-self: start; }
+    .workspace .academic-semester-card { padding: 18px; }
+}
+
+.workspace .schedule-panel > .card-heading { padding: 22px 24px; }
+.workspace .schedule-panel > .card-heading h2 { margin-top: 8px; }
+.workspace .weekly-search > div { border: 1px solid var(--ws-control-border); border-radius: 10px; min-height: 44px; }
+.workspace .weekly-search > div:focus-within { outline: 2px solid var(--ws-accent-ink); outline-offset: 3px; }
+.workspace .weekly-search input { outline: none; border: 0; box-shadow: none; background: transparent; padding: 0; }
+.workspace .weekly-filters > button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--ws-control-border); border-radius: 10px; background: var(--ws-surface); color: var(--ws-readable); text-decoration: none; }
+.workspace .weekly-filters > button[type=submit] { background: #2457C5; border-color: #2457C5; color: #FFFFFF; }
+.workspace-select-popup { position: fixed; z-index: 10000; overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--ws-control-border); border-radius: 12px; background: var(--ws-surface); color: var(--ws-text); box-shadow: 0 8px 24px #00000014; font-family: var(--ws-body); }
+.workspace-select-option { padding: 11px 12px; min-height: 42px; border-radius: 7px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; cursor: pointer; }
+.workspace-select-option:hover,.workspace-select-option[aria-selected=true] { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+.workspace-select-option[aria-selected=true] { box-shadow: inset 3px 0 var(--ws-accent-ink); }
+.workspace-select-option[aria-disabled=true] { opacity: .5; cursor: default; }
+@media(max-width:639px) { .workspace .schedule-panel > .card-heading { padding: 20px; } .workspace-select-option { min-height: 44px; font-size: 16px; } }
+
+/* Focus and agenda headers share identical inset and eyebrow/title spacing. */
+.workspace .dashboard-primary :is(.task-feature,.schedule-panel) > .card-heading { padding: 24px; margin-bottom: 0; }
+.workspace .dashboard-primary :is(.task-feature,.schedule-panel) > .card-heading > div { min-width: 0; }
+.workspace .dashboard-primary :is(.task-feature,.schedule-panel) .card-eyebrow { margin: 0 0 10px; line-height: 1.5; }
+.workspace .dashboard-primary :is(.task-feature,.schedule-panel) > .card-heading h2 { margin: 0; font-size: 20px; line-height: 1.45; }
+.workspace .dashboard-primary :is(.task-feature,.schedule-panel) .card-subtitle { margin: 12px 0 0; line-height: 1.7; }
+@media(max-width:639px) { .workspace .dashboard-primary :is(.task-feature,.schedule-panel) > .card-heading { padding: 20px; } }
+
+.workspace .review-filter { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) auto auto; align-items: end; gap: 16px; margin-bottom: 24px; }
+.workspace .review-filter > div { min-width: 0; }
+.workspace .review-filter label { display: block; font-size: 13px; margin-bottom: 8px; line-height: 1.5; }
+.workspace .review-filter select { width: 100%; min-height: 44px; padding: 10px 32px 10px 12px; border: 1px solid var(--ws-control-border); border-radius: 10px; background-color: var(--ws-surface); color: var(--ws-text); font-size: 14px; }
+.workspace .review-filter > :is(button,a) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; margin: 0; border-radius: 10px; font-size: 13px; line-height: 1.5; text-decoration: none; }
+.workspace .review-filter > a { border: 1px solid var(--ws-control-border); background: var(--ws-surface); color: var(--ws-readable); }
+.workspace .review-filter > a:hover { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+@media(max-width:900px) { .workspace .review-filter { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:479px) { .workspace .review-filter > div { grid-column: 1/-1; } .workspace .review-filter select { font-size: 16px; } }
+
+/* Filter actions are content-sized rather than stretched grid cells. */
+.workspace .notes-library-filters > :is(button,a),
+.workspace .review-filter > :is(button,a) { width: auto; min-width: 110px; max-width: 100%; justify-self: start; padding: 10px 18px; }
+.workspace .notes-library-filters { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.workspace .notes-library-filters > button { grid-column: 1; }
+.workspace .notes-library-filters > a { grid-column: 2; justify-self: start; }
+@media(min-width:768px) {
+    .workspace .notes-library-filters { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .workspace .notes-library-filters > button { margin-right: 0; }
+}
+@media(max-width:767px) {
+    .workspace .notes-library-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .workspace .notes-library-filters > div { grid-column: 1/-1; }
+    .workspace .notes-library-filters > :is(button,a),.workspace .review-filter > :is(button,a) { min-width: 0; width: auto; padding-inline: 18px; }
+}
+.workspace .notes-library-filters .notes-filter-actions { grid-column: 1/-1; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.workspace .notes-filter-actions > :is(button,a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: auto; padding: 10px 18px; margin: 0; border: 1px solid var(--ws-control-border); border-radius: 10px; font-size: 13px; line-height: 1.5; text-decoration: none; }
+.workspace .notes-filter-actions > button { background: #2457C5; border-color: #2457C5; color: #FFFFFF; }
+.workspace .notes-filter-actions > a { background: var(--ws-surface); color: var(--ws-readable); }
+
+.workspace .kanban-filters .kanban-filter-actions { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 4px; }
+.workspace .kanban-filter-actions .kanban-reset { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 10px 16px; border: 1px solid var(--ws-control-border); border-radius: 10px; background: var(--ws-surface); color: var(--ws-readable); font-size: 13px; line-height: 1.5; text-decoration: none; }
+.workspace .kanban-filter-actions button[type=submit] { background: #2457C5; border-color: #2457C5; color: #FFFFFF; }
+.workspace .kanban-filter-actions .kanban-reset:hover { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+.workspace .kanban-filter-actions button[type=submit]:hover { background: #1D49AA; color: #FFFFFF; }
+@media(max-width:479px) { .workspace .kanban-filter-actions .kanban-reset { flex-grow: 1; } }
+
+/* Supporting copy stays readable without competing with primary content. */
+.workspace :is(.campus-meta,.weekly-filter-note,.notes-library-description,.progress-help,.progress-footnote,.editor-field-hint,.notes-field-meta) { font-size: 13px; line-height: 1.8; color: var(--ws-readable); overflow-wrap: anywhere; text-wrap: pretty; }
+.workspace :is(.weekly-filter-note,.notes-library-description,.progress-help,.progress-footnote) { max-width: 90ch; margin-block: 14px 20px; }
+.workspace .kanban-guidance { padding: 16px 18px; margin: 16px 0 22px; border: 1px solid var(--ws-border); border-radius: 12px; background: var(--ws-surface); display: grid; gap: 10px; }
+.workspace .kanban-guidance .kanban-help { margin: 0; max-width: 88ch; font-size: 13px; line-height: 1.8; text-wrap: pretty; }
+.workspace .kanban-initial-empty { padding: 20px; margin: 16px 0; border: 1px dashed var(--ws-control-border); border-radius: 12px; background: var(--ws-surface); font-size: 14px; line-height: 1.8; color: var(--ws-readable); }
+.workspace :is(.kanban-result-count,.weekly-results,.campus-search-results) { font-size: 12px; line-height: 1.7; margin-block: 14px; color: var(--ws-readable); }
+@media(max-width:639px) { .workspace .kanban-guidance { padding: 14px 16px; } .workspace .kanban-initial-empty { padding: 16px; } }
+
+/* Kanban empty columns stay compact while retaining their drop area. */
+.workspace .kanban-board { align-items: start; gap: 18px; }
+.workspace .kanban-column { min-height: 190px; background: var(--ws-surface); border-radius: 16px; overflow: hidden; }
+.workspace .kanban-column-heading { min-height: 68px; padding: 18px; gap: 12px; }
+.workspace .kanban-column-heading h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+.workspace .kanban-column-heading > span { flex-shrink: 0; min-width: 28px; height: 28px; border-radius: 9px; background: var(--ws-blue-wash); color: var(--ws-accent-ink); font-variant-numeric: tabular-nums; }
+.workspace .kanban-column-tasks { padding: 14px; gap: 12px; }
+.workspace .kanban-column-empty { display: flex; align-items: center; justify-content: center; min-height: 104px; padding: 22px 16px; margin: 0; border: 1px dashed var(--ws-control-border); border-radius: 10px; background: var(--ws-bg); color: var(--ws-readable); font-size: 13px; line-height: 1.75; text-wrap: pretty; }
+.workspace .kanban-column.is-drop-target { border-color: var(--ws-accent-ink); background: var(--ws-blue-wash); }
+@media(max-width:639px) { .workspace .kanban-column-heading { padding: 16px; min-height: 64px; } .workspace .kanban-column-tasks { padding: 12px; } }
+
+/* Keep Kanban guidance quiet and unboxed. */
+.workspace .kanban-guidance { padding: 0; margin: 12px 0 20px; border: 0; border-radius: 0; background: transparent; gap: 4px; }
+.workspace .kanban-guidance .kanban-help { max-width: none; margin: 0; font-size: 12px; line-height: 1.65; text-wrap: wrap; }
+.workspace .kanban-initial-empty { border: 0; border-radius: 0; background: transparent; padding: 0; margin: 12px 0; font-size: 13px; line-height: 1.65; }
+
+.workspace .moderation-availability { margin-top: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ws-readable); font-size: 12px; line-height: 1.7; }
+
+/* Task cards: compact reading rhythm and consistent action controls. */
+.workspace .kanban-task-card { padding: 16px; border: 1px solid var(--ws-border); border-radius: 12px; background: var(--ws-surface); }
+.workspace .kanban-task-card.is-complete { border-top: 1px solid var(--ws-border); }
+.workspace .kanban-task-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.workspace .kanban-priority { font-size: 11px; line-height: 1.5; }
+.workspace .kanban-drag-handle { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--ws-readable); }
+.workspace .kanban-task-card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.workspace .kanban-task-description { margin: 0 0 16px; min-height: 0; font-size: 13px; line-height: 1.7; color: var(--ws-readable); overflow-wrap: anywhere; }
+.workspace .kanban-task-deadline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; font-size: 12px; line-height: 1.5; }
+.workspace .kanban-task-deadline > span { padding: 4px 7px; font-size: 10px; border-radius: 6px; }
+.workspace .kanban-task-status { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; margin: 0; }
+.workspace .kanban-task-status label { font-size: 11px; line-height: 1.5; color: var(--ws-readable); }
+.workspace .kanban-task-status select { width: 100%; min-width: 0; height: 40px; font-size: 13px; border-radius: 8px; }
+.workspace .kanban-task-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 12px; margin-top: 14px; border-top: 1px solid var(--ws-border); }
+.workspace .kanban-task-actions > a,.workspace .kanban-task-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px; border: 1px solid var(--ws-border); border-radius: 8px; font-size: 12px; line-height: 1.5; text-decoration: none; background: var(--ws-surface); color: var(--ws-readable); }
+.workspace .kanban-task-actions > .kanban-detail { background: var(--ws-blue-wash); color: var(--ws-accent-ink); border-color: var(--ws-blue-line); }
+.workspace .kanban-task-actions form { display: inline-flex; margin: 0; }
+.workspace .kanban-task-actions :is(a,button):hover { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+@media(max-width:639px) { .workspace .kanban-task-actions > a,.workspace .kanban-task-actions button { min-height: 44px; } }
+
+.workspace .contact-directory-help { margin: 0 0 18px; padding: 0; border: 0; background: transparent; color: var(--ws-readable); font-size: 12px; line-height: 1.75; max-width: 100ch; overflow-wrap: anywhere; }
+
+/* Semantic Kanban accents distinguish workflow without colouring whole cards. */
+.workspace .kanban-column { --lane-ink: #214DB0; --lane-wash: #E3ECFF; }
+.workspace .kanban-column[data-status=in_progress] { --lane-ink: #8A5700; --lane-wash: #FFF4D8; }
+.workspace .kanban-column[data-status=done] { --lane-ink: #246348; --lane-wash: #E8F5ED; }
+.dark .workspace .kanban-column { --lane-ink: #BDCEE8; --lane-wash: #253650; }
+.dark .workspace .kanban-column[data-status=in_progress] { --lane-ink: #F2CF81; --lane-wash: #40351F; }
+.dark .workspace .kanban-column[data-status=done] { --lane-ink: #A1D7BA; --lane-wash: #203C31; }
+.workspace .kanban-column .kanban-column-heading { border-top: 3px solid var(--lane-ink); background: var(--lane-wash); }
+.workspace .kanban-column .kanban-column-heading h2 { color: var(--lane-ink); }
+.workspace .kanban-column .kanban-column-heading > span { background: var(--ws-surface); color: var(--lane-ink); }
+.workspace .kanban-task-card { padding: 18px; border-radius: 12px; box-shadow: none; }
+.workspace .kanban-task-card.is-complete { border-top: 1px solid var(--ws-border); }
+.workspace .kanban-priority { padding: 4px 8px; border-radius: 6px; background: var(--ws-bg); font-size: 11px; line-height: 1.5; }
+.workspace .kanban-task-card h3 { margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
+.workspace .kanban-task-description { margin-top: 8px; font-size: 13px; line-height: 1.7; }
+.workspace .kanban-task-deadline { margin-top: 18px; gap: 10px; font-size: 12px; }
+.workspace .kanban-task-deadline > span { padding: 4px 7px; border-radius: 6px; font-size: 10px; }
+.workspace .kanban-task-deadline .deadline-overdue { color: #9A3540; background: #FFF0F1; border-color: #EDC8CE; }
+.dark .workspace .kanban-task-deadline .deadline-overdue { color: #F0B1BA; background: #402830; border-color: #80525D; }
+.workspace .kanban-task-status { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; margin-block: 16px; }
+.workspace .kanban-task-status label { font-size: 11px; }
+.workspace .kanban-task-status select { width: 100%; min-width: 0; height: 42px; font-size: 13px; }
+.workspace .kanban-task-actions { gap: 8px; padding-top: 14px; }
+.workspace .kanban-task-actions > a,.workspace .kanban-task-actions button { min-height: 38px; padding: 8px 12px; border: 1px solid var(--ws-border); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1.5; text-decoration: none; background: var(--ws-surface); color: var(--ws-readable); }
+.workspace .kanban-task-actions .kanban-detail { background: var(--ws-blue-wash); color: var(--ws-accent-ink); }
+.workspace .kanban-task-actions form { margin: 0; }
+.workspace .kanban-task-actions button { color: #9A3540; }
+.dark .workspace .kanban-task-actions button { color: #F0B1BA; }
+
+/* Calm blue lanes with clearly separated, compact task cards. */
+.workspace .kanban-column { background: var(--ws-blue-wash); border-color: var(--ws-blue-line); }
+.workspace .kanban-column-heading { background: var(--ws-blue-wash); border-bottom-color: var(--ws-blue-line); }
+.workspace .kanban-column-heading h2 { color: var(--ws-accent-ink); }
+.workspace .kanban-column-heading > span { background: var(--ws-surface); border-color: var(--ws-blue-line); }
+.workspace .kanban-task-card { padding: 18px; border-radius: 12px; background: var(--ws-surface); border: 1px solid var(--ws-blue-line); box-shadow: none; }
+.workspace .kanban-task-card:hover { box-shadow: none; border-color: var(--ws-accent-ink); }
+.workspace .kanban-task-card.is-complete { border-top: 2px solid var(--ws-accent-ink); }
+.workspace .kanban-task-card h3 { margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
+.workspace .kanban-task-description { margin-top: 8px; font-size: 13px; line-height: 1.7; }
+.workspace .kanban-priority { font-size: 11px; line-height: 1.5; }
+.workspace .kanban-task-deadline { margin-top: 16px; gap: 10px; font-size: 12px; line-height: 1.5; }
+.workspace .kanban-task-deadline > span { padding: 4px 7px; font-size: 10px; border-radius: 6px; }
+.workspace .kanban-task-status { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; margin: 16px 0; }
+.workspace .kanban-task-status label { font-size: 11px; line-height: 1.5; }
+.workspace .kanban-task-status select { width: 100%; min-width: 0; height: 42px; font-size: 13px; }
+.workspace .kanban-task-actions { gap: 8px; padding-top: 12px; }
+.workspace .kanban-task-actions > a,.workspace .kanban-task-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 12px; border: 1px solid var(--ws-border); border-radius: 8px; background: var(--ws-surface); color: var(--ws-accent-ink); font-size: 12px; line-height: 1.5; text-decoration: none; }
+.workspace .kanban-task-actions .kanban-detail { background: var(--ws-blue-wash); border-color: var(--ws-blue-line); }
+.workspace .kanban-task-actions form { margin: 0; }
+@media(max-width:639px) { .workspace .kanban-task-card { padding: 16px; } .workspace .kanban-task-actions > a,.workspace .kanban-task-actions button { min-height: 44px; } }
+
+/* Note study tools share the library's calm blue, readable surface. */
+.workspace .study-assistant { margin: 24px 0; padding: 28px; border: 1px solid var(--ws-border); border-radius: 20px; background: var(--ws-surface); color: var(--ws-text); min-width: 0; }
+.workspace .study-assistant-header h2 { margin: 8px 0 10px; font-size: 24px; line-height: 1.3; }
+.workspace .study-assistant-header > p:last-child { margin: 0; color: var(--ws-secondary); font-size: 14px; line-height: 1.7; }
+.workspace .study-assistant-notice { margin: 20px 0 0; font-size: 13px; line-height: 1.7; color: var(--ws-secondary); }
+.workspace .study-assistant-form { margin-top: 24px; }
+.workspace .study-assistant-form fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.workspace .study-assistant-form fieldset:disabled { opacity: .65; }
+.workspace .study-assistant-controls { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.workspace .study-assistant-field { flex: 1 1 240px; max-width: 420px; min-width: 0; }
+.workspace .study-assistant-field > label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.workspace .study-assistant-field select { width: 100%; min-height: 44px; padding: 10px 38px 10px 14px; border: 1px solid var(--ws-border); border-radius: 10px; background-color: var(--ws-surface); color: inherit; font-size: 14px; }
+.workspace .study-assistant-submit { min-height: 44px; padding: 11px 18px; background: #2457C5; color: white; border: 1px solid #2457C5; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.workspace .study-assistant-submit:disabled { cursor: not-allowed; }
+.workspace .study-assistant-consent { display: flex; align-items: start; gap: 10px; margin-top: 20px; max-width: 780px; font-size: 13px; line-height: 1.7; cursor: pointer; }
+.workspace .study-assistant-consent input { flex: 0 0 18px; width: 18px; height: 18px; margin: 2px 0 0; accent-color: #2457C5; }
+.workspace .study-assistant-hint { color: var(--ws-secondary); font-size: 12px; line-height: 1.8; margin: 12px 0 0; }
+.workspace .study-assistant-error { color: #9A3540; font-size: 13px; line-height: 1.7; margin: 10px 0 0; }
+.dark .workspace .study-assistant-error { color: #F0B1BA; }
+.workspace .study-assistant-result { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--ws-border); overflow-wrap: anywhere; }
+.workspace .study-assistant-result h3 { font-size: 19px; line-height: 1.5; margin: 10px 0 16px; }
+.workspace .study-assistant-text { white-space: pre-wrap; font-size: 14px; line-height: 1.85; }
+.workspace .study-assistant-questions { padding-left: 24px; margin: 20px 0; }
+.workspace .study-assistant-questions li { padding: 16px 0 16px 6px; border-bottom: 1px solid var(--ws-border); font-size: 14px; line-height: 1.8; }
+.workspace .study-assistant-questions li > p { margin: 0 0 10px; }
+.workspace .study-assistant-questions summary { color: var(--ws-accent-ink); cursor: pointer; font-size: 13px; padding: 6px 0; }
+.workspace .study-assistant :is(button,select,input,summary):focus-visible { outline: 2px solid #2457C5; outline-offset: 3px; }
+@media(max-width:639px) { .workspace .study-assistant { padding: 20px; border-radius: 16px; } .workspace .study-assistant-field { max-width: none; flex-basis: 100%; } .workspace .study-assistant-submit { width: 100%; } }
+
+/* Carry each status color through the full lane, keeping task cards readable. */
+.workspace .kanban-column { background: var(--lane-wash); border-color: color-mix(in srgb, var(--lane-ink) 22%, var(--ws-surface)); }
+.workspace .kanban-column-tasks { background: transparent; }
+.workspace .kanban-column .kanban-column-heading { border-bottom-color: color-mix(in srgb, var(--lane-ink) 18%, var(--ws-surface)); }
+.workspace .kanban-column .kanban-column-heading > span { border-color: color-mix(in srgb, var(--lane-ink) 22%, var(--ws-surface)); }
