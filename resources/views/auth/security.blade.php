@@ -9,7 +9,7 @@
 @if(!$user->hasEnabledTwoFactorAuthentication())
 <form method="POST" action="{{ route('account.security.enable') }}" class="admin-form" x-data="authSubmit" @submit="submit($event)" @pageshow.window="reset()">@csrf<x-editor.field name="current_password" label="Password saat ini" type="password" required :old-input="false" autocomplete="current-password" /><button class="notes-primary-button" :disabled="submitting">Mulai pengaturan</button></form>
 @if($user->two_factor_secret && session('security.setup_until', 0) > now()->timestamp)
-<div class="security-qr" role="img" aria-label="QR pengaturan aplikasi autentikator">{!! $user->twoFactorQrCodeSvg() !!}</div><p>Atau masukkan kunci berikut secara manual. Jangan bagikan kunci ini.</p><code class="security-secret">{{ \Laravel\Fortify\Fortify::currentEncrypter()->decrypt($user->two_factor_secret) }}</code>
+<div class="security-qr" role="img" aria-label="QR pengaturan aplikasi autentikator"><img src="data:image/svg+xml;base64,{{ base64_encode($user->twoFactorQrCodeSvg()) }}" alt="QR pengaturan aplikasi autentikator" width="192" height="192"></div><p>Atau masukkan kunci berikut secara manual. Jangan bagikan kunci ini.</p><code class="security-secret">{{ \Laravel\Fortify\Fortify::currentEncrypter()->decrypt($user->two_factor_secret) }}</code>
 <form method="POST" action="{{ route('account.security.confirm') }}" class="admin-form" x-data="authSubmit" @submit="submit($event)" @pageshow.window="reset()">@csrf<x-editor.field name="code" label="Kode autentikator 6 digit" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" :old-input="false" /><button class="notes-primary-button" :disabled="submitting">Konfirmasi dan aktifkan</button></form>
 @endif
 @else

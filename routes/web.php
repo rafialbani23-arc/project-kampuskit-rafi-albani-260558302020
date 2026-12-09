@@ -39,9 +39,10 @@ Route::middleware(['auth', SyncDeadlineNotifications::class])->group(function ()
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
     Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->whereUuid('notification')->name('notifications.read');
-    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
+
+Route::get('/dashboard', DashboardController::class)->middleware(['auth', SyncDeadlineNotifications::class])->name('dashboard');
 
 Route::middleware('auth')->prefix('academic')->name('academic.')->scopeBindings()->group(function () {
     Route::get('simulator', [AcademicTargetController::class, 'index'])->name('simulator');
@@ -56,10 +57,6 @@ if (app()->environment('local')) {
 }
 
 require __DIR__.'/campus.php';
-
-Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', App\Http\Controllers\Admin\DashboardController::class)->name('dashboard');
-});
 
 require __DIR__.'/admin.php';
 

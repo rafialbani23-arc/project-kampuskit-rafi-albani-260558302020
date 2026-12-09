@@ -29,6 +29,8 @@ class AcademicRecordController extends Controller
 
     public function storeSemester(AcademicRecordRequest $request, User $student, AcademicRecordWriter $writer)
     {
+        $this->context($student);
+
         $semester = $writer->saveSemester($student->academicSemesters()->make(), $request->safe()->except('reason'), $request->validated('reason'));
 
         return to_route('admin.students.semesters.show', [$student, $semester])->with('status', 'Semester mahasiswa berhasil ditambahkan.');
@@ -50,6 +52,8 @@ class AcademicRecordController extends Controller
 
     public function updateSemester(AcademicRecordRequest $request, User $student, AcademicSemester $semester, AcademicRecordWriter $writer)
     {
+        $this->context($student, $semester);
+
         $writer->saveSemester($semester, $request->safe()->except('reason'), $request->validated('reason'));
 
         return to_route('admin.students.semesters.show', [$student, $semester])->with('status', 'Semester mahasiswa berhasil diperbarui.');
@@ -73,6 +77,8 @@ class AcademicRecordController extends Controller
 
     public function storeCourse(AcademicRecordRequest $request, User $student, AcademicSemester $semester, AcademicRecordWriter $writer)
     {
+        $this->context($student, $semester);
+
         $writer->saveCourse($semester, new AcademicCourse, $request->safe()->except('reason'), $request->validated('reason'));
 
         return to_route('admin.students.semesters.show', [$student, $semester])->with('status', 'Mata kuliah berhasil ditambahkan.');
@@ -87,6 +93,8 @@ class AcademicRecordController extends Controller
 
     public function updateCourse(AcademicRecordRequest $request, User $student, AcademicSemester $semester, AcademicCourse $course, AcademicRecordWriter $writer)
     {
+        $this->context($student, $semester, $course);
+
         $writer->saveCourse($semester, $course, $request->safe()->except('reason'), $request->validated('reason'));
 
         return to_route('admin.students.semesters.show', [$student, $semester])->with('status', 'Mata kuliah dan nilai berhasil diperbarui.');

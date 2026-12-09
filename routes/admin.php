@@ -3,12 +3,14 @@
 use App\Http\Controllers\Admin\AcademicRecordController;
 use App\Http\Controllers\Admin\AssignmentController;
 use App\Http\Controllers\Admin\AuditController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\StudentAcademicController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', DashboardController::class)->name('dashboard');
     Route::get('/audit', AuditController::class)->name('audit.index');
     Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');
     Route::delete('/moderation/{type}/{record}', [ModerationController::class, 'destroy'])->whereNumber('record')->middleware('throttle:content-moderation')->name('moderation.destroy');

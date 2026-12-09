@@ -192,7 +192,7 @@
 .security-panel { margin-block: 24px; }
 .security-panel h2, .security-panel h3 { margin-block: 12px; }
 .security-qr { margin-block: 20px; width: 216px; padding: 12px; background: white; border-radius: 12px; }
-.security-qr svg { display: block; width: 100%; height: auto; }
+.security-qr :is(svg, img) { display: block; width: 100%; height: auto; }
 .security-secret { display: block; overflow-wrap: anywhere; margin-block: 16px; }
 .security-codes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 16px; border: 1px solid var(--ws-border); border-radius: 12px; }
 .review-filter { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 24px; }

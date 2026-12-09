@@ -64,6 +64,6 @@ class AccountRecoveryController extends Controller
             event(new PasswordReset($user));
         });
 
-        return $status === Password::PasswordReset ? to_route('login')->with('status', 'Password diperbarui. Silakan masuk kembali.') : back()->withErrors(['email' => 'Tautan pemulihan tidak valid atau sudah kedaluwarsa.']);
+        return $status === Password::PASSWORD_RESET ? to_route('login')->with('status', 'Password diperbarui. Silakan masuk kembali.') : back()->withErrors(['email' => 'Tautan pemulihan tidak valid atau sudah kedaluwarsa.']);
     }
 }

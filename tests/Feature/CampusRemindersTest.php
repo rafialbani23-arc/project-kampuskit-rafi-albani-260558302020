@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Services\SyncCampusReminders;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
@@ -29,4 +30,25 @@ it('validates lead time scopes preferences and exposes only in app notifications
     expect(CampusPreference::count())->toBe(0);
     $this->get('/reminders')->assertOk();
     $this->artisan('kampuskit:sync-campus-reminders')->assertSuccessful();
+});
+
+it('checks reminder duplicates once per chunk rather than once per schedule', function () {
+    $user = User::factory()->create();
+    CampusPreference::forceCreate(['user_id' => $user->id, 'schedule_notifications' => true, 'minutes_before' => 15]);
+    $this->travelTo(Carbon::parse('2026-12-07 08:50', 'Asia/Jakarta'));
+    foreach (range(1, 5) as $number) {
+        $user->schedules()->create(['course_name' => 'Kelas '.$number, 'day_of_week' => 1, 'start_time' => '09:00', 'end_time' => '10:00']);
+    }
+    $service = app(SyncCampusReminders::class);
+    expect($service->forUser($user))->toBe(5);
+    DB::enableQueryLog();
+    try {
+        expect($service->forUser($user))->toBe(0);
+        $reads = collect(DB::getQueryLog())->filter(fn ($query) => str_starts_with(strtolower($query['query']), 'select') && str_contains($query['query'], '"notifications"'));
+        expect($reads)->toHaveCount(1);
+    } finally {
+        DB::disableQueryLog();
+        $this->travelBack();
+    }
+    expect($user->notifications()->count())->toBe(5);
 });

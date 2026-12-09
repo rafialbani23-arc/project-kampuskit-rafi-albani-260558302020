@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { dashboard } from '../../resources/js/dashboard.js';
 
-const layout = readFileSync(new URL('../../resources/views/components/layout.blade.php', import.meta.url), 'utf8');
+const layout = readFileSync(new URL('../../resources/views/layouts/app.blade.php', import.meta.url), 'utf8');
 const themeScript = layout.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function environment(saved = null, blocked = false) {
