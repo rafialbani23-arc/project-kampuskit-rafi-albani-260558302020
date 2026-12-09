@@ -313,3 +313,17 @@ it('enforces csrf on new security review and restore mutations', function () {
         $this->app['env'] = 'testing';
     }
 });
+
+it('binds recovery-code access to the current account password and verified second-factor session', function () {
+    $owner = totpAccount(twoRoleAdmin());
+    $other = totpAccount(twoRoleAdmin());
+    $this->actingAs($owner)->post(route('account.security.recovery'), ['current_password' => 'password'])->assertForbidden();
+    $this->withSession(['security.two_factor' => hash('sha256', $other->two_factor_secret)])
+        ->post(route('account.security.recovery'), ['current_password' => 'password', 'user_id' => $other->id])->assertForbidden();
+    $stamp = hash('sha256', $owner->two_factor_secret);
+    $this->withSession(['security.two_factor' => $stamp])
+        ->post(route('account.security.recovery'), ['current_password' => 'wrong'])->assertSessionHasErrors('current_password');
+    $this->withSession(['security.two_factor' => $stamp])
+        ->post(route('account.security.recovery'), ['current_password' => 'password', 'user_id' => $other->id])->assertRedirect(route('account.security.index'));
+    $this->get(route('account.security.index'))->assertOk()->assertSee($owner->recoveryCodes()[0])->assertDontSee($other->recoveryCodes()[0]);
+});
