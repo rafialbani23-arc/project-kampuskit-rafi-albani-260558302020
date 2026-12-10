@@ -1,0 +1,1 @@
+<x-dashboard-layout title="Persiapan modul"><section class="academic-empty"><h1>Migration modul belum diterapkan.</h1><p>Fitur sudah disiapkan. Administrator perlu menerapkan migration yang telah ditinjau sebelum data modul dapat digunakan.</p><a href="{{ route('dashboard') }}">Kembali ke dashboard</a></section></x-dashboard-layout>

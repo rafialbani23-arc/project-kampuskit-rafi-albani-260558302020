@@ -1,0 +1,2 @@
+@props(['label', 'cancel', 'loadingAction' => null])
+<footer class="editor-actions"><button type="submit" class="notes-primary-button" @if($loadingAction) wire:loading.attr="disabled" wire:target="{{ $loadingAction }}" @endif>@if($loadingAction)<span wire:loading.remove wire:target="{{ $loadingAction }}">{{ $label }}</span><span wire:loading wire:target="{{ $loadingAction }}">Menyimpan…</span>@else{{ $label }}@endif<x-icon name="arrow" size="16" /></button><a href="{{ $cancel }}">Batal / Kembali</a><p>Kolom bertanda * wajib diisi.</p></footer>

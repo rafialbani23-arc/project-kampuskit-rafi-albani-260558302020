@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import './campus.css';
+@import './responsive-polish.css';
+@import './workspace/layer-01.css';
+@import './workspace/layer-02.css';
+@import './workspace/layer-03.css';
+@import './workspace/layer-04.css';
+@import './workspace/layer-05.css';
+@import './workspace/layer-06.css';
+@import './workspace/layer-07.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';

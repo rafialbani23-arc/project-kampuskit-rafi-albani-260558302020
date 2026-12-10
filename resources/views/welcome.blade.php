@@ -1,0 +1,9 @@
+<x-layout title="KampusKit — ruang mahasiswa" :editorial="true">
+    <div class="public-workspace">
+        <header class="public-navigation"><a href="{{ url('/') }}" class="public-wordmark">Kampus<em>Kit</em><span>Ruang mahasiswa</span></a><nav aria-label="Navigasi utama">@auth<a href="{{ route('dashboard') }}" class="notes-primary-button">Buka dashboard</a>@else<a href="{{ route('login') }}">Masuk</a><a href="{{ route('register') }}" class="notes-primary-button">Buat akun</a>@endauth</nav></header>
+        <main id="main-content" class="public-intro">
+            <section><p class="workspace-eyebrow">KULIAH & KEHIDUPAN KAMPUS</p><h1>Satu ruang<br>untuk <em>urusan kuliah.</em></h1><p class="public-description">Tugas, jadwal, catatan, dan rencana setelah kuliah. Simpan yang perlu diingat, lalu kerjakan satu per satu.</p><div class="public-actions">@auth<a class="notes-primary-button" href="{{ route('dashboard') }}">Lanjutkan pekerjaanmu</a>@else<a class="notes-primary-button" href="{{ route('register') }}">Mulai dengan akunmu</a><a href="{{ route('login') }}">Sudah punya akun? Masuk &rarr;</a>@endauth</div></section>
+            <section class="public-index" aria-label="Fitur KampusKit"><p class="workspace-eyebrow">DI DALAM KAMPUSKIT</p>@foreach([['01','Kerjakan yang penting','Tugas, deadline, dan jadwal kelas.'],['02','Simpan pemahamanmu','Catatan pribadi dan koleksi yang dibagikan.'],['03','Kenali perkembanganmu','Rekam semester, IPK, dan simulasi target nilai.'],['04','Terhubung dengan kampus','Peluang, kegiatan, diskusi, dan kebutuhan sehari-hari.']] as [$number,$title,$copy])<article><span>{{ $number }}</span><div><h2>{{ $title }}</h2><p>{{ $copy }}</p></div></article>@endforeach</section>
+        </main><footer class="public-footer"><span>&copy; {{ now('Asia/Jakarta')->year }} KampusKit</span><span>Dari kelas sampai kehidupan kampus.</span></footer>
+    </div>
+</x-layout>
